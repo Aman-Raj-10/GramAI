@@ -1,6 +1,11 @@
+from unittest.mock import AsyncMock, MagicMock, patch
+
 from fastapi.testclient import TestClient
 
+from app.config import get_settings
 from app.main import app
+from app.services.exotel_service import ExotelService
+from app.services.gemini_service import GeminiService
 
 client = TestClient(app)
 
@@ -24,7 +29,10 @@ def test_exotel_passthru_get_and_post():
     assert p.json()["stream_sid"] == "MZ789"
 
 
-def test_exotel_gather_handles_dtmf_and_speech():
+def test_exotel_gather_handles_dtmf_and_speech(monkeypatch):
+    # Enable fake Gemini key so Gather routes through the live Gemini code path deterministically
+    monkeypatch.setattr(get_settings(), "gemini_api_key", "fake-test-gemini-key")
+
     r1 = client.post(
         "/api/exotel/gather",
         json={"CallSid": "CA999", "Digits": "1"},
@@ -32,19 +40,60 @@ def test_exotel_gather_handles_dtmf_and_speech():
     assert r1.status_code == 200
     assert r1.json()["language"] == "hi"
 
-    r2 = client.post(
-        "/api/exotel/gather",
-        json={"CallSid": "CA999", "SpeechResult": "पीएम किसान योजना 6000"},
+    mock_gemini = AsyncMock(
+        return_value=(
+            "प्रधानमंत्री किसान सम्मान निधि (PM-KISAN) के तहत पात्र किसान परिवारों को ₹6,000 प्रति वर्ष मिलते हैं।",
+            "पीएम-किसान योजना में पात्र किसान परिवारों को सालाना छह हजार रुपये मिलते हैं। क्या आपके नाम खेती की जमीन है?",
+        )
     )
+    with patch.object(GeminiService, "_call_gemini", mock_gemini):
+        r2 = client.post(
+            "/api/exotel/gather",
+            json={"CallSid": "CA999", "SpeechResult": "पीएम किसान योजना 6000"},
+        )
+
     assert r2.status_code == 200
-    assert "किसान" in r2.json()["spoken_summary"]
+    body = r2.json()
+    assert body["ai_mode"] == "LIVE_GEMINI"
+    assert "किसान" in body["spoken_summary"]
+    mock_gemini.assert_awaited_once()
 
 
 def test_exotel_outbound_refuses_to_fake_call_when_unconfigured():
-    r = client.post("/api/exotel/outbound", json={"to_number": "+919876543210", "language": "hi"})
-    assert r.status_code == 503
-    assert r.json()["detail"]["placed"] is False
-    assert r.json()["detail"]["mode"] == "SIMULATOR"
+    with patch.object(ExotelService, "initiate_outbound_call", new_callable=AsyncMock) as mock_call:
+        r = client.post("/api/exotel/outbound", json={"to_number": "+919876543210", "language": "hi"})
+        assert r.status_code == 503
+        assert r.json()["detail"]["placed"] is False
+        assert r.json()["detail"]["mode"] == "SIMULATOR"
+        mock_call.assert_not_awaited()
+
+
+def test_exotel_outbound_uses_rest_api_when_configured_mocked(monkeypatch):
+    s = get_settings()
+    monkeypatch.setattr(s, "exotel_api_key", "fake-key")
+    monkeypatch.setattr(s, "exotel_api_token", "fake-token")
+    monkeypatch.setattr(s, "exotel_account_sid", "fake-sid")
+    monkeypatch.setattr(s, "exotel_exophone", "08000000000")
+
+    fake_response = MagicMock()
+    fake_response.raise_for_status.return_value = None
+    fake_response.json.return_value = {"Call": {"Sid": "CA_MOCK_123", "Status": "queued"}}
+
+    fake_client = AsyncMock()
+    fake_client.post.return_value = fake_response
+    fake_cm = AsyncMock()
+    fake_cm.__aenter__.return_value = fake_client
+    fake_cm.__aexit__.return_value = False
+
+    with patch("app.services.exotel_service.httpx.AsyncClient", return_value=fake_cm):
+        r = client.post("/api/exotel/outbound", json={"to_number": "+919876543210", "language": "hi"})
+
+    assert r.status_code == 200
+    data = r.json()
+    assert data["mode"] == "LIVE_EXOTEL"
+    assert data["placed"] is True
+    assert data["call_sid"] == "CA_MOCK_123"
+    fake_client.post.assert_awaited_once()
 
 
 def test_bhashini_voice_reports_unconfigured_honestly():

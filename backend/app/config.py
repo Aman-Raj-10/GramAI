@@ -17,20 +17,31 @@ class Settings(BaseSettings):
     gemini_api_key: str = ""
     gemini_model: str = "gemini-3.5-flash-lite"
 
-    # BHASHINI ULCA Pipeline
+    # BHASHINI ULCA Pipeline (Optional)
     bhashini_user_id: str = ""
     bhashini_ulca_api_key: str = ""
     bhashini_inference_api_key: str = ""
     bhashini_config_url: str = "https://meity-auth.ulcacontrib.org/ulca/apis/v0/model/getModelsPipeline"
     bhashini_inference_url: str = "https://dhruva-api.bhashini.gov.in/services/inference/pipeline"
 
+    # Sarvam AI Speech API (STT / TTS for telephony & Indic voices)
+    sarvam_api_key: str = ""
+    sarvam_base_url: str = "https://api.sarvam.ai"
+    sarvam_stt_model: str = "saaras:v4"
+    sarvam_tts_model: str = "bulbul:v3"
+    sarvam_tts_speaker: str = "shubh"
+
     # Exotel Telephony
     exotel_api_key: str = ""
     exotel_api_token: str = ""
     exotel_account_sid: str = ""
-    exotel_subdomain: str = "api.exotel.com"
+    exotel_subdomain: str = "api.in.exotel.com"
+    exotel_flow_base_url: str = "https://my.mum1.exotel.com"
     exotel_exophone: str = ""
     exotel_flow_app_id: str = ""
+    exotel_webhook_token: str = ""
+    exotel_default_language: str = "hi"
+    exotel_ws_sample_rate: int = 8000
     public_webhook_base_url: str = ""
 
     @property
@@ -47,6 +58,10 @@ class Settings(BaseSettings):
             self.bhashini_inference_api_key.strip()
             or (self.bhashini_user_id.strip() and self.bhashini_ulca_api_key.strip())
         )
+
+    @property
+    def sarvam_configured(self) -> bool:
+        return bool(self.sarvam_api_key.strip())
 
     @property
     def exotel_configured(self) -> bool:

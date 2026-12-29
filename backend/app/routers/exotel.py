@@ -3,11 +3,13 @@ from __future__ import annotations
 import logging
 from typing import Any, Dict
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request, WebSocket
 from pydantic import BaseModel, Field
 
+from app.security import require_local_or_token, require_webhook_token
 from app.services.call_manager import get_call_manager
 from app.services.exotel_service import get_exotel_service
+from app.services.voicebot_bridge import run_exotel_voicebot
 
 logger = logging.getLogger(__name__)
 
@@ -47,7 +49,7 @@ def exotel_status():
     }
 
 
-@router.api_route("/passthru", methods=["GET", "POST"])
+@router.api_route("/passthru", methods=["GET", "POST"], dependencies=[Depends(require_webhook_token)])
 async def exotel_passthru(request: Request):
     """
     Exotel Passthru / Voicebot applet webhook.
@@ -61,7 +63,7 @@ async def exotel_passthru(request: Request):
     manager = get_call_manager()
     session_id = params["call_sid"] or "exotel-test-session"
     turn = manager.start_session(
-        language="hi",
+        language=svc.settings.exotel_default_language if svc.settings.exotel_default_language in ("hi", "gu", "en") else "hi",
         caller_number=params["caller"] or "unknown",
         channel="exotel",
         session_id=session_id,
@@ -77,7 +79,7 @@ async def exotel_passthru(request: Request):
     }
 
 
-@router.api_route("/gather", methods=["GET", "POST"])
+@router.api_route("/gather", methods=["GET", "POST"], dependencies=[Depends(require_webhook_token)])
 async def exotel_gather(request: Request):
     """
     Exotel DTMF / transcribed-utterance gather callback.
@@ -107,7 +109,25 @@ async def exotel_gather(request: Request):
     }
 
 
-@router.post("/outbound")
+@router.websocket("/ws/voicebot")
+async def exotel_voicebot_ws(websocket: WebSocket):
+    """
+    Bidirectional Exotel AgentStream / Voicebot WebSocket bridge.
+    Accepts query (?token=...) or header (X-Exotel-Token) authentication.
+    """
+    await run_exotel_voicebot(websocket)
+
+
+@router.websocket("/ws/voicebot/{path_token}")
+async def exotel_voicebot_ws_path_auth(websocket: WebSocket, path_token: str):
+    """
+    Path-token authenticated Exotel AgentStream / Voicebot WebSocket bridge.
+    Required when Exotel strips query parameters during the WebSocket Upgrade handshake.
+    """
+    await run_exotel_voicebot(websocket, path_token=path_token)
+
+
+@router.post("/outbound", dependencies=[Depends(require_local_or_token)])
 async def trigger_outbound_call(payload: OutboundCallRequest):
     """
     Initiates a real outbound Exotel call ONLY when Exotel credentials are configured.

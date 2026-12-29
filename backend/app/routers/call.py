@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 
 from app.models import (
     AssistantTurnResponse,
@@ -8,9 +8,14 @@ from app.models import (
     CallStartRequest,
     CallTurnRequest,
 )
+from app.security import require_local_or_token
 from app.services.call_manager import get_call_manager
 
-router = APIRouter(prefix="/api/call", tags=["call-simulator"])
+router = APIRouter(
+    prefix="/api/call",
+    tags=["call-simulator"],
+    dependencies=[Depends(require_local_or_token)],
+)
 
 
 @router.post("/start", response_model=AssistantTurnResponse)
