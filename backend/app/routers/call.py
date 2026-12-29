@@ -8,35 +8,41 @@ from app.models import (
     CallStartRequest,
     CallTurnRequest,
 )
-from app.security import require_local_or_token
-from app.services.call_manager import get_call_manager
+from app.security import require_demo_call_or_token
+from app.services.call_manager import SessionLimitError, TurnLimitError, get_call_manager
 
 router = APIRouter(
     prefix="/api/call",
     tags=["call-simulator"],
-    dependencies=[Depends(require_local_or_token)],
+    dependencies=[Depends(require_demo_call_or_token)],
 )
 
 
 @router.post("/start", response_model=AssistantTurnResponse)
 def start_call(payload: CallStartRequest):
     manager = get_call_manager()
-    return manager.start_session(
-        language=payload.language,
-        caller_number=payload.caller_number,
-        channel=payload.channel,
-    )
+    try:
+        return manager.start_session(
+            language=payload.language,
+            caller_number=payload.caller_number,
+            channel=payload.channel,
+        )
+    except SessionLimitError as exc:
+        raise HTTPException(status_code=429, detail=str(exc))
 
 
 @router.post("/turn", response_model=AssistantTurnResponse)
 async def call_turn(payload: CallTurnRequest):
     manager = get_call_manager()
-    return await manager.process_turn(
-        session_id=payload.session_id,
-        user_text=payload.user_text,
-        dtmf_digit=payload.dtmf_digit,
-        language_override=payload.language,
-    )
+    try:
+        return await manager.process_turn(
+            session_id=payload.session_id,
+            user_text=payload.user_text,
+            dtmf_digit=payload.dtmf_digit,
+            language_override=payload.language,
+        )
+    except (SessionLimitError, TurnLimitError) as exc:
+        raise HTTPException(status_code=429, detail=str(exc))
 
 
 @router.post("/profile")

@@ -1,10 +1,13 @@
 from __future__ import annotations
 
 import re
+import time
 import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
+
+from app.config import get_settings
 
 from app.models import (
     AssistantTurnResponse,
@@ -181,6 +184,15 @@ class CallSession:
     profile: UserProfile = field(default_factory=UserProfile)
     transcript: List[Dict[str, Any]] = field(default_factory=list)
     created_at: str = field(default_factory=_now_iso)
+    last_activity_ts: float = field(default_factory=time.monotonic)
+
+
+class SessionLimitError(Exception):
+    """Raised when the maximum number of concurrent in-memory call sessions is reached."""
+
+
+class TurnLimitError(Exception):
+    """Raised when a call session exceeds the configured maximum number of user turns."""
 
 
 class CallSessionManager:
@@ -203,6 +215,15 @@ class CallSessionManager:
         self.exotel = exotel or get_exotel_service()
         self._sessions: Dict[str, CallSession] = {}
 
+    def _prune_expired_sessions(self) -> None:
+        ttl = get_settings().session_ttl_seconds
+        if ttl <= 0:
+            return
+        now = time.monotonic()
+        expired = [sid for sid, sess in self._sessions.items() if now - sess.last_activity_ts > ttl]
+        for sid in expired:
+            self._sessions.pop(sid, None)
+
     def start_session(
         self,
         language: LanguageCode = "hi",
@@ -210,7 +231,13 @@ class CallSessionManager:
         channel: str = "simulator",
         session_id: Optional[str] = None,
     ) -> AssistantTurnResponse:
+        self._prune_expired_sessions()
+        settings = get_settings()
         sid = session_id or f"call-{uuid.uuid4().hex[:10]}"
+        if sid not in self._sessions and len(self._sessions) >= settings.max_call_sessions:
+            raise SessionLimitError(
+                f"Maximum active call sessions ({settings.max_call_sessions}) reached. Please try again later."
+            )
         session = CallSession(
             session_id=sid,
             language=language,
@@ -239,13 +266,15 @@ class CallSessionManager:
         )
 
     def get_session(self, session_id: str) -> Optional[CallSession]:
+        self._prune_expired_sessions()
         return self._sessions.get(session_id)
 
     def update_profile(self, session_id: str, profile: UserProfile) -> Dict[str, Any]:
-        session = self._sessions.get(session_id)
+        session = self.get_session(session_id)
         if not session:
             raise KeyError("Call session not found")
         session.profile = profile
+        session.last_activity_ts = time.monotonic()
         return session.profile.model_dump(exclude_none=True)
 
     async def process_turn(
@@ -255,11 +284,24 @@ class CallSessionManager:
         dtmf_digit: Optional[str] = None,
         language_override: Optional[LanguageCode] = None,
     ) -> AssistantTurnResponse:
+        self._prune_expired_sessions()
+        settings = get_settings()
         session = self._sessions.get(session_id)
         if not session:
             # Gracefully auto-create if invoked directly from an Exotel callback
+            if len(self._sessions) >= settings.max_call_sessions:
+                raise SessionLimitError(
+                    f"Maximum active call sessions ({settings.max_call_sessions}) reached. Please try again later."
+                )
             self.start_session(language=language_override or "hi", session_id=session_id, channel="exotel")
             session = self._sessions[session_id]
+
+        user_turns = sum(1 for item in session.transcript if item.get("role") == "user")
+        if user_turns >= settings.max_turns_per_session:
+            raise TurnLimitError(
+                f"Maximum turns ({settings.max_turns_per_session}) reached for this session. Please start a new call."
+            )
+        session.last_activity_ts = time.monotonic()
 
         # Handle DTMF language switch shortcuts (like a real IVR call)
         dtmf_map: Dict[str, LanguageCode] = {"1": "hi", "2": "gu", "3": "en"}

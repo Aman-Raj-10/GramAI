@@ -1,0 +1,59 @@
+services:
+  - type: web
+    name: gramai-backend
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: TUNNEL_ONLY_WS
+        value: "false"
+      - key: ALLOW_PUBLIC_DEMO_CALLS
+        value: "false"
+      - key: CORS_ORIGINS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: SARVAM_BASE_URL
+        value: https://api.sarvam.ai
+      - key: SARVAM_STT_MODEL
+        value: saaras:v4
+      - key: SARVAM_TTS_MODEL
+        value: bulbul:v3
+      - key: SARVAM_TTS_SPEAKER
+        value: shubh
+      - key: BHASHINI_USER_ID
+        sync: false
+      - key: BHASHINI_ULCA_API_KEY
+        sync: false
+      - key: BHASHINI_INFERENCE_API_KEY
+        sync: false
+      - key: EXOTEL_API_KEY
+        sync: false
+      - key: EXOTEL_API_TOKEN
+        sync: false
+      - key: EXOTEL_ACCOUNT_SID
+        sync: false
+      - key: EXOTEL_SUBDOMAIN
+        value: api.in.exotel.com
+      - key: EXOTEL_FLOW_BASE_URL
+        value: https://my.mum1.exotel.com
+      - key: EXOTEL_EXOPHONE
+        sync: false
+      - key: EXOTEL_FLOW_APP_ID
+        sync: false
+      - key: EXOTEL_WEBHOOK_TOKEN
+        sync: false
+      - key: EXOTEL_DEFAULT_LANGUAGE
+        value: hi
+      - key: EXOTEL_WS_SAMPLE_RATE
+        value: "8000"
+      - key: PUBLIC_WEBHOOK_BASE_URL
+        sync: false

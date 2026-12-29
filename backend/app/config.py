@@ -13,6 +13,22 @@ class Settings(BaseSettings):
     port: int = 8000
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
+    # Deployment / Security Mode Flags
+    # Default True preserves strict local ngrok isolation (only /api/exotel/ws/voicebot allowed publicly).
+    tunnel_only_ws: bool = True
+    # Default False keeps /api/call/* protected unless explicitly opted in for cloud demo mode.
+    allow_public_demo_calls: bool = False
+
+    # Server-side abuse protection / limits (public HTTP & demo calls)
+    max_request_body_bytes: int = 16384  # 16 KB
+    max_call_sessions: int = 200
+    max_turns_per_session: int = 30
+    session_ttl_seconds: int = 1800  # 30 minutes
+    rate_limit_window_seconds: int = 60
+    rate_limit_public_reads: int = 60
+    rate_limit_demo_calls: int = 20
+    rate_limit_call_starts: int = 5
+
     # Gemini API
     gemini_api_key: str = ""
     gemini_model: str = "gemini-3.5-flash-lite"

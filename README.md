@@ -92,6 +92,40 @@ npm run dev
 
 ---
 
+## Cloud Deployment (Render Free + Vercel Free)
+
+### Backend — Render Free (`render.yaml`)
+1. Connect this GitHub repository to Render as a **Blueprint** (uses [render.yaml](render.yaml)) or Web Service:
+   - **Root Directory:** `backend`
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT` (single worker — required for in-memory session state)
+   - **Health Check Path:** `/api/health`
+2. Set environment variables in Render (never commit secrets):
+   - `TUNNEL_ONLY_WS=false` (enables the explicit public HTTP allowlist; local default remains `true` for strict ngrok isolation)
+   - `ALLOW_PUBLIC_DEMO_CALLS=false` (kept disabled initially until cloud smoke tests and usage limits are verified; set `true` later to enable the rate-limited `/api/call/*` browser simulator)
+   - `CORS_ORIGINS=https://<your-vercel-app>.vercel.app` (exact origin, comma-separated, no trailing slash)
+   - `PUBLIC_WEBHOOK_BASE_URL=https://<your-render-service>.onrender.com`
+   - Optional AI/voice/telephony secrets: `GEMINI_API_KEY`, `SARVAM_API_KEY`, `EXOTEL_API_KEY`, `EXOTEL_API_TOKEN`, `EXOTEL_ACCOUNT_SID`, `EXOTEL_EXOPHONE`, `EXOTEL_FLOW_APP_ID`, `EXOTEL_WEBHOOK_TOKEN`, `BHASHINI_*`.
+3. **Security posture in cloud mode:**
+   - Public HTTP allowlist serves `/`, `/api/health`, `/api/schemes`, `/api/schemes/{id}`, `/api/search`, `/api/eligibility`, status endpoints, token-protected Exotel webhooks (`/api/exotel/passthru`, `/api/exotel/gather`), and (when `ALLOW_PUBLIC_DEMO_CALLS=true`) rate-limited `/api/call/*`.
+   - `/api/exotel/outbound`, `/api/voice/asr`, `/api/voice/tts`, `/api/voice/sarvam/*`, `/api/voice/translate`, `/docs`, `/redoc`, and `/openapi.json` remain blocked (`403`) remotely.
+   - Server-side protections enforce request body size limits (`413`), per-IP rate limits (`429`), max concurrent sessions (`200`), max turns per session (`30`), and session TTL (`1800s`).
+   - Exotel Voicebot WebSocket remains available over `wss://<your-render-service>.onrender.com/api/exotel/ws/voicebot/<EXOTEL_WEBHOOK_TOKEN>` with constant-time auth and automatic log redaction.
+   - CORS / `Origin` headers are never treated as authentication.
+
+> **Note:** Render Free sleeps after ~15 minutes of inactivity (~30–60s cold start), and in-memory call sessions reset on restart/redeploy.
+
+### Frontend — Vercel Free
+1. Import the same GitHub repository in Vercel:
+   - **Root Directory:** `frontend`
+   - **Framework Preset:** `Vite`
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+2. Set `VITE_API_BASE_URL=https://<your-render-service>.onrender.com` (no trailing slash). Never put backend API keys or `EXOTEL_WEBHOOK_TOKEN` in any `VITE_*` variable.
+3. Update `CORS_ORIGINS` on Render with the final Vercel production URL and redeploy if needed.
+
+---
+
 ## Exotel Voicebot Integration Setup (Path-Based Auth)
 
 1. Start FastAPI on port `8000`.
