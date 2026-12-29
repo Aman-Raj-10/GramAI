@@ -1,0 +1,63 @@
+from functools import lru_cache
+from typing import List
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=(".env", "../.env"),
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    port: int = 8000
+    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+
+    # Gemini API
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-2.5-flash"
+
+    # BHASHINI ULCA Pipeline
+    bhashini_user_id: str = ""
+    bhashini_ulca_api_key: str = ""
+    bhashini_inference_api_key: str = ""
+    bhashini_config_url: str = "https://meity-auth.ulcacontrib.org/ulca/apis/v0/model/getModelsPipeline"
+    bhashini_inference_url: str = "https://dhruva-api.bhashini.gov.in/services/inference/pipeline"
+
+    # Exotel Telephony
+    exotel_api_key: str = ""
+    exotel_api_token: str = ""
+    exotel_account_sid: str = ""
+    exotel_subdomain: str = "api.exotel.com"
+    exotel_exophone: str = ""
+    exotel_flow_app_id: str = ""
+    public_webhook_base_url: str = ""
+
+    @property
+    def cors_origin_list(self) -> List[str]:
+        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+    @property
+    def gemini_configured(self) -> bool:
+        return bool(self.gemini_api_key.strip())
+
+    @property
+    def bhashini_configured(self) -> bool:
+        return bool(
+            self.bhashini_inference_api_key.strip()
+            or (self.bhashini_user_id.strip() and self.bhashini_ulca_api_key.strip())
+        )
+
+    @property
+    def exotel_configured(self) -> bool:
+        return bool(
+            self.exotel_api_key.strip()
+            and self.exotel_api_token.strip()
+            and self.exotel_account_sid.strip()
+            and self.exotel_exophone.strip()
+        )
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

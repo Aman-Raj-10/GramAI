@@ -1,0 +1,1638 @@
+[
+  {
+    "id": "pm-kisan",
+    "short_name": "PM-KISAN",
+    "category": "Income Support",
+    "scope": "central",
+    "states": [],
+    "name": {
+      "en": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+      "hi": "प्रधानमंत्री किसान सम्मान निधि (पीएम-किसान)",
+      "gu": "પ્રધાનમંત્રી કિસાન સમ્માન નિધિ (PM-KISAN)"
+    },
+    "summary": {
+      "en": "Central sector income support scheme providing ₹6,000 per year directly to eligible landholding farmer families in three equal ₹2,000 installments.",
+      "hi": "केंद्र सरकार की आय सहायता योजना जो पात्र भूमिधारक किसान परिवारों को तीन समान ₹2,000 किश्तों में प्रति वर्ष ₹6,000 सीधे बैंक खाते में देती है।",
+      "gu": "પાત્ર જમીનધારક ખેડૂત પરિવારોને દર વર્ષે ₹6,000 (ત્રણ ₹2,000 ના સમાન હપ્તામાં) સીધા બેંક ખાતામાં આપતી કેન્દ્ર સરકારની આવક સહાય યોજના."
+    },
+    "benefits": {
+      "en": [
+        "₹6,000 per year per eligible farmer family via Direct Benefit Transfer (DBT).",
+        "Paid in 3 equal installments of ₹2,000 (April–July, August–November, December–March)."
+      ],
+      "hi": [
+        "पात्र किसान परिवार को डायरेक्ट बेनिफिट ट्रांसफर (DBT) से प्रति वर्ष ₹6,000।",
+        "₹2,000 की 3 समान किश्तें (अप्रैल-जुलाई, अगस्त-नवंबर, दिसंबर-मार्च)।"
+      ],
+      "gu": [
+        "પાત્ર ખેડૂત પરિવારને DBT દ્વારા દર વર્ષે ₹6,000 ની સહાય.",
+        "₹2,000 ના 3 સમાન હપ્તા (એપ્રિલ-જુલાઈ, ઓગસ્ટ-નવેમ્બર, ડિસેમ્બર-માર્ચ)."
+      ]
+    },
+    "eligibility_summary": {
+      "en": [
+        "Must be a landholding farmer family with cultivable land in their name.",
+        "Mandatory e-KYC required via OTP, biometric at CSC, or PM-KISAN app."
+      ],
+      "hi": [
+        "किसान परिवार के नाम खेती योग्य जमीन होनी चाहिए।",
+        "OTP, CSC बायोमेट्रिक या पीएम-किसान ऐप के माध्यम से e-KYC अनिवार्य है।"
+      ],
+      "gu": [
+        "ખેડૂત પરિવારના નામે ખેતીલાયક જમીન હોવી જરૂરી છે.",
+        "OTP, CSC બાયોમેટ્રિક અથવા PM-KISAN એપ દ્વારા e-KYC ફરજિયાત છે."
+      ]
+    },
+    "exclusions": {
+      "en": [
+        "Institutional landholders and constitutional post holders (former or present).",
+        "Serving or retired government/PSU officers and employees (except Group D/MTS staff).",
+        "Superannuated pensioners receiving ₹10,000 or more per month (except Group D/MTS).",
+        "Persons who paid Income Tax in the last assessment year.",
+        "Registered practicing professionals (doctors, engineers, lawyers, CAs, architects)."
+      ],
+      "hi": [
+        "संस्थागत भूमिधारक और वर्तमान या पूर्व संवैधानिक पद धारक।",
+        "सरकारी/PSU अधिकारी और कर्मचारी (ग्रुप डी/एमटीएस को छोड़कर)।",
+        "₹10,000 या अधिक मासिक पेंशन पाने वाले सेवानिवृत्त पेंशनभोगी (ग्रुप डी को छोड़कर)।",
+        "पिछले निर्धारण वर्ष में आयकर भरने वाले व्यक्ति।",
+        "डॉक्टर, इंजीनियर, वकील, सीए और आर्किटेक्ट जैसे पेशेवर।"
+      ],
+      "gu": [
+        "સંસ્થાકીય જમીનધારકો અને બંધારણીય હોદ્દા ધરાવતા વ્યક્તિઓ.",
+        "સરકારી/PSU અધિકારીઓ અને કર્મચારીઓ (ગ્રુપ ડી/MTS સિવાય).",
+        "દર મહિને ₹10,000 કે તેથી વધુ પેન્શન મેળવતા નિવૃત્ત પેન્શનરો.",
+        "ગત આકારણી વર્ષમાં આવકવેરો ભરનાર વ્યક્તિઓ.",
+        "ડૉક્ટર, એન્જિનિયર, વકીલ, CA, આર્કિટેક્ટ જેવા વ્યાવસાયિકો."
+      ]
+    },
+    "documents": {
+      "en": [
+        "Aadhaar Card (mandatory for identity and e-KYC)",
+        "Landholding ownership records (Khasra / Khata / 7-12 extract)",
+        "Aadhaar-linked Bank Account Passbook (active for DBT)",
+        "Aadhaar-linked Mobile Number (for OTP authentication)"
+      ],
+      "hi": [
+        "आधार कार्ड (पहचान और e-KYC के लिए अनिवार्य)",
+        "जमीन के मालिकाना कागजात (खसरा / खतौनी / 7-12 उतारा)",
+        "आधार से लिंक बैंक खाता पासबुक (DBT के लिए सक्रिय)",
+        "आधार से लिंक मोबाइल नंबर (OTP सत्यापन के लिए)"
+      ],
+      "gu": [
+        "આધાર કાર્ડ (ઓળખ અને e-KYC માટે ફરજિયાત)",
+        "જમીનના માલિકીના દસ્તાવેજો (7/12, 8-A / ખાતા નંબર)",
+        "આધાર સાથે લિંક બેંક પાસબુક (DBT માટે સક્રિય)",
+        "આધાર સાથે લિંક મોબાઇલ નંબર (OTP માટે)"
+      ]
+    },
+    "application_steps": {
+      "en": [
+        "Visit the official portal pmkisan.gov.in and open Farmers' Corner > New Farmer Registration, or visit your nearest Common Service Centre (CSC).",
+        "Enter your Aadhaar number, mobile number, and landholding details (survey/khata number).",
+        "Complete mandatory e-KYC via Aadhaar OTP online or biometric verification at a CSC.",
+        "Track beneficiary and installment status on pmkisan.gov.in."
+      ],
+      "hi": [
+        "आधिकारिक पोर्टल pmkisan.gov.in पर Farmers' Corner > New Farmer Registration खोलें या नजदीकी CSC केंद्र जाएं।",
+        "आधार नंबर, मोबाइल नंबर और जमीन का विवरण दर्ज करें।",
+        "OTP से या CSC पर बायोमेट्रिक से अनिवार्य e-KYC पूरा करें।",
+        "pmkisan.gov.in पर अपनी किश्त और लाभार्थी स्थिति देखें।"
+      ],
+      "gu": [
+        "સત્તાવાર પોર્ટલ pmkisan.gov.in પર Farmers' Corner > New Farmer Registration ખોલો અથવા નજીકના CSC કેન્દ્રની મુલાકાત લો.",
+        "આધાર નંબર, મોબાઇલ નંબર અને જમીનની વિગતો દાખલ કરો.",
+        "OTP દ્વારા અથવા CSC પર બાયોમેટ્રિકથી ફરજિયાત e-KYC પૂર્ણ કરો.",
+        "pmkisan.gov.in પર લાભાર્થી અને હપ્તાની સ્થિતિ તપાસો."
+      ]
+    },
+    "keywords": [
+      "pm kisan", "pmkisan", "6000", "2000", "income support", "installment", "dbt", "kisan samman nidhi",
+      "किसान सम्मान", "पीएम किसान", "किश्त", "6000 रुपये", "ખેડૂત સહાય", "પીએમ કિસાન", "હપ્તો", "6000 રૂપિયા"
+    ],
+    "rules": [
+      {
+        "field": "owns_land",
+        "operator": "bool_true",
+        "label": {
+          "en": "Farmer family owns cultivable land",
+          "hi": "किसान परिवार के नाम खेती योग्य जमीन हो",
+          "gu": "ખેડૂત પરિવારના નામે ખેતીલાયક જમીન હોવી જોઈએ"
+        }
+      },
+      {
+        "field": "is_income_tax_payer",
+        "operator": "bool_false",
+        "is_exclusion": true,
+        "label": {
+          "en": "Not an income tax payer in last assessment year",
+          "hi": "पिछले वर्ष आयकर दाता नहीं होना चाहिए",
+          "gu": "ગત વર્ષે આવકવેરો ભરનાર ન હોવા જોઈએ"
+        }
+      },
+      {
+        "field": "is_govt_employee",
+        "operator": "bool_false",
+        "is_exclusion": true,
+        "label": {
+          "en": "Not a regular govt/PSU employee (except Group D/MTS)",
+          "hi": "सरकारी/PSU कर्मचारी नहीं होना चाहिए (ग्रुप डी छोड़कर)",
+          "gu": "સરકારી/PSU કર્મચારી ન હોવા જોઈએ (ગ્રુપ ડી સિવાય)"
+        }
+      }
+    ],
+    "source": {
+      "portal_name": "PM-KISAN Official Portal (GoI)",
+      "portal_url": "https://pmkisan.gov.in",
+      "helplines": ["155261", "1800-115-526", "011-24300606"],
+      "support_note": "Email: pmkisan-ict@gov.in. Also supported at CSCs and District Agriculture Offices.",
+      "verified_date": "2026-12-29"
+    }
+  },
+  {
+    "id": "pmfby",
+    "short_name": "PMFBY",
+    "category": "Crop Insurance",
+    "scope": "central",
+    "states": [],
+    "name": {
+      "en": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+      "hi": "प्रधानमंत्री फसल बीमा योजना (पीएमएफबीवाई)",
+      "gu": "પ્રધાનમંત્રી ફસલ બીમા યોજના (PMFBY)"
+    },
+    "summary": {
+      "en": "Affordable crop insurance scheme protecting farmers against crop loss due to natural calamities, pests, and diseases at capped farmer premiums.",
+      "hi": "प्राकृतिक आपदाओं, कीट और रोग से फसल नुकसान की भरपाई के लिए न्यूनतम प्रीमियम वाली फसल बीमा योजना।",
+      "gu": "કુદરતી આફતો, જીવાત અને રોગોથી થતા પાક નુકસાન સામે ખેડૂતોને નજીવા પ્રીમિયમે રક્ષણ આપતી પાક વીમા યોજના."
+    },
+    "benefits": {
+      "en": [
+        "Capped farmer premium: 2% for Kharif crops, 1.5% for Rabi crops, 5% for Commercial/Horticultural crops.",
+        "Remaining actuarial premium is subsidized by Central and State Governments.",
+        "Covers notified food crops, oilseeds, and commercial/horticultural crops in notified areas."
+      ],
+      "hi": [
+        "किसान के लिए तय प्रीमियम: खरीफ फसल 2%, रबी फसल 1.5%, वाणिज्यिक/बागवानी फसल 5%।",
+        "बाकी प्रीमियम केंद्र और राज्य सरकार द्वारा वहन किया जाता है।",
+        "अधिसूचित क्षेत्रों में खाद्यान्न, तिलहन और बागवानी फसलों को कवर करता है।"
+      ],
+      "gu": [
+        "ખેડૂત માટે નક્કી પ્રીમિયમ: ખરીફ પાક 2%, રવી પાક 1.5%, બાગાયતી/વાણિજ્યિક પાક 5%.",
+        "બાકીનું પ્રીમિયમ કેન્દ્ર અને રાજ્ય સરકાર દ્વારા સબસિડી રૂપે ભરાય છે.",
+        "અધિસૂચિત વિસ્તારોમાં અનાજ, તેલીબિયાં અને બાગાયતી પાકોનું કવચ."
+      ]
+    },
+    "eligibility_summary": {
+      "en": [
+        "All farmers including sharecroppers and tenant farmers growing notified crops in notified areas.",
+        "Available voluntarily for non-loanee farmers; loanee farmers with KCC are generally covered."
+      ],
+      "hi": [
+        "अधिसूचित क्षेत्रों में फसल उगाने वाले सभी किसान, जिनमें बटाईदार और किरायेदार किसान भी शामिल हैं।",
+        "गैर-ऋणी किसान स्वेच्छा से आवेदन कर सकते हैं।"
+      ],
+      "gu": [
+        "અધિસૂચિત વિસ્તારોમાં પાક ઉગાડતા તમામ ખેડૂતો, ભાગીયા અને ગણોતિયા સહિત.",
+        "બિન-ધિરાણદાર ખેડૂતો સ્વૈચ્છિક રીતે જોડાઈ શકે છે."
+      ]
+    },
+    "exclusions": {
+      "en": [
+        "Crops or regions not notified by the respective State Government for the season.",
+        "Losses caused by war or nuclear risks."
+      ],
+      "hi": [
+        "वे फसलें या क्षेत्र जो राज्य सरकार द्वारा उस सीजन के लिए अधिसूचित नहीं हैं।"
+      ],
+      "gu": [
+        "રાજ્ય સરકાર દ્વારા તે સિઝન માટે અધિસૂચિત ન કરાયેલા પાકો કે વિસ્તારો."
+      ]
+    },
+    "documents": {
+      "en": [
+        "Aadhaar Card",
+        "Land ownership records (Patta / Khata / Khasra / RoR) or tenancy agreement",
+        "Bank Passbook or cancelled cheque (Aadhaar-linked)",
+        "Sowing Certificate / Declaration Form stating crop grown",
+        "Passport-size photo and active mobile number"
+      ],
+      "hi": [
+        "आधार कार्ड",
+        "जमीन के रिकॉर्ड (पट्टा / खाता / खसरा) या बटाई अनुबंध",
+        "बैंक पासबुक या कैंसिल चेक",
+        "बुवाई प्रमाण पत्र / घोषणा पत्र",
+        "पासपोर्ट साइज फोटो और सक्रिय मोबाइल नंबर"
+      ],
+      "gu": [
+        "આધાર કાર્ડ",
+        "જમીનના દસ્તાવેજો (7/12, ખાતા નંબર) અથવા ભાગીયા કરાર",
+        "બેંક પાસબુક અથવા કેન્સલ ચેક",
+        "વાવણીનું પ્રમાણપત્ર / ઘોષણાપત્ર",
+        "પાસપોર્ટ સાઈઝ ફોટો અને મોબાઇલ નંબર"
+      ]
+    },
+    "application_steps": {
+      "en": [
+        "Apply online at pmfby.gov.in, via the Crop Insurance app, at your bank, or through a CSC before the seasonal cut-off date.",
+        "Select your state, district, notified crop, and sum insured to check premium.",
+        "In case of crop loss, report within 72 hours via the Krishi Rakshak helpline 14447, WhatsApp 70655-14447, or the Crop Insurance app."
+      ],
+      "hi": [
+        "अंतिम तिथि से पहले pmfby.gov.in, Crop Insurance ऐप, बैंक या CSC के माध्यम से आवेदन करें।",
+        "अपना राज्य, जिला और फसल चुनकर प्रीमियम देखें।",
+        "फसल नुकसान होने पर 72 घंटे के भीतर हेल्पलाइन 14447, व्हाट्सएप 70655-14447 या ऐप पर सूचना दें।"
+      ],
+      "gu": [
+        "છેલ્લી તારીખ પહેલાં pmfby.gov.in, Crop Insurance એપ, બેંક અથવા CSC દ્વારા અરજી કરો.",
+        "તમારું રાજ્ય, જિલ્લો અને પાક પસંદ કરી પ્રીમિયમ તપાસો.",
+        "પાક નુકસાન થાય તો 72 કલાકમાં હેલ્પલાઇન 14447, WhatsApp 70655-14447 અથવા એપ પર જાણ કરો."
+      ]
+    },
+    "keywords": [
+      "pmfby", "fasal bima", "crop insurance", "kharif", "rabi", "rain damage", "flood", "drought", "hail", "14447",
+      "फसल बीमा", "बाढ़", "सूखा", "ओलावृष्टि", "नुकसान", "બીમા", "પાક વીમો", "વરસાદ નુકસાન", "અતિવૃષ્ટિ", "દુષ્કાળ"
+    ],
+    "rules": [
+      {
+        "field": "is_farmer",
+        "operator": "bool_true",
+        "label": {
+          "en": "Actively cultivates crops (owner, tenant, or sharecropper)",
+          "hi": "फसल की खेती करने वाला किसान (मालिक या बटाईदार)",
+          "gu": "પાકની ખેતી કરતા ખેડૂત (માલિક અથવા ભાગીયા)"
+        }
+      }
+    ],
+    "source": {
+      "portal_name": "PMFBY Official Portal (GoI)",
+      "portal_url": "https://pmfby.gov.in",
+      "helplines": ["14447"],
+      "support_note": "Toll-free Krishi Rakshak Helpline: 14447. WhatsApp: 70655 14447. Report crop loss within 72 hours.",
+      "verified_date": "2026-12-29"
+    }
+  },
+  {
+    "id": "kcc",
+    "short_name": "KCC",
+    "category": "Farm Credit",
+    "scope": "central",
+    "states": [],
+    "name": {
+      "en": "Kisan Credit Card (KCC)",
+      "hi": "किसान क्रेडिट कार्ड (केसीसी)",
+      "gu": "કિસાન ક્રેડિટ કાર્ડ (KCC)"
+    },
+    "summary": {
+      "en": "Revolving short-term agricultural credit scheme offering timely loans for crop cultivation, post-harvest needs, animal husbandry, dairy, and fisheries at subsidized interest rates.",
+      "hi": "खेती, कटाई के बाद के खर्च, पशुपालन, डेयरी और मत्स्य पालन के लिए कम ब्याज दर पर समय पर कृषि ऋण देने वाली योजना।",
+      "gu": "ખેતી, લણણી પછીના ખર્ચ, પશુપાલન, ડેરી અને મત્સ્યપાલન માટે સબસિડીયુક્ત વ્યાજ દરે કૃષિ ધિરાણ આપતી યોજના."
+    },
+    "benefits": {
+      "en": [
+        "Short-term crop loans up to ₹3,00,000 at nominal 7% interest rate.",
+        "2% central interest subvention plus 3% Prompt Repayment Incentive (PRI) lowers effective rate to 4% p.a. on timely repayment.",
+        "Collateral-free agricultural credit available up to ₹1.60–₹2.00 lakh as per RBI/bank guidelines.",
+        "Covers crop cultivation as well as dairy, animal husbandry, and fisheries."
+      ],
+      "hi": [
+        "7% सामान्य ब्याज पर ₹3,00,000 तक का अल्पकालिक फसली ऋण।",
+        "2% ब्याज अनुदान और समय पर भुगतान पर 3% अतिरिक्त छूट से प्रभावी ब्याज दर 4% प्रति वर्ष।",
+        "RBI/बैंक नियमों के अनुसार ₹1.60 से ₹2.00 लाख तक बिना गारंटी ऋण उपलब्ध।",
+        "पशुपालन, डेयरी और मछली पालन के लिए भी उपलब्ध।"
+      ],
+      "gu": [
+        "7% વ્યાજ દરે ₹3,00,000 સુધીનું ટૂંકા ગાળાનું પાક ધિરાણ.",
+        "2% વ્યાજ સબવેન્શન + સમયસર ચુકવણી પર 3% પ્રોત્સાહન = 4% અસરકારક વ્યાજ દર.",
+        "RBI/બેંક નિયમો અનુસાર ₹1.60 થી ₹2.00 લાખ સુધી કોલેટરલ-ફ્રી લોન.",
+        "પશુપાલન, ડેરી અને મત્સ્યપાલન માટે પણ લાગુ."
+      ]
+    },
+    "eligibility_summary": {
+      "en": [
+        "Owner cultivators, tenant farmers, oral lessees, and sharecroppers.",
+        "SHGs/JLGs of farmers, and individuals engaged in animal husbandry, dairy, or fisheries."
+      ],
+      "hi": [
+        "जमीन मालिक किसान, किरायेदार किसान, मौखिक पट्टेदार और बटाईदार।",
+        "स्वयं सहायता समूह (SHG)/JLG तथा पशुपालन, डेयरी व मछली पालन करने वाले किसान।"
+      ],
+      "gu": [
+        "જમીન માલિક ખેડૂતો, ગણોતિયા અને ભાગીયા ખેડૂતો.",
+        "SHG/JLG જૂથો અને પશુપાલન, ડેરી કે મત્સ્યપાલન કરતા ખેડૂતો."
+      ]
+    },
+    "exclusions": {
+      "en": [
+        "Loan defaulters may face rejection as per individual bank underwriting policies."
+      ],
+      "hi": [
+        "पिछले ऋण में डिफॉल्ट होने पर बैंक नियमों के अनुसार आवेदन अस्वीकार हो सकता है।"
+      ],
+      "gu": [
+        "બેંક નિયમો મુજબ ડિફોલ્ટર અરજદારોને ધિરાણ નકારાઈ શકે છે."
+      ]
+    },
+    "documents": {
+      "en": [
+        "Filled and signed KCC application form",
+        "Identity & Address proof (Aadhaar Card, Voter ID, PAN, or Driving License)",
+        "Land ownership records (RoR / Khasra / 7-12) or lease agreement",
+        "Passport-size photographs",
+        "Livestock/fisheries proof (for allied activity KCC)"
+      ],
+      "hi": [
+        "भरा हुआ केसीसी आवेदन फॉर्म",
+        "पहचान और पता प्रमाण (आधार, वोटर आईडी, पैन)",
+        "जमीन के कागजात (खसरा/खतौनी) या किराया/बटाई समझौता",
+        "पासपोर्ट साइज फोटो",
+        "पशुपालन/मत्स्य पालन का प्रमाण (यदि लागू हो)"
+      ],
+      "gu": [
+        "ભરેલું KCC અરજી ફોર્મ",
+        "ઓળખ અને સરનામાનો પુરાવો (આધાર, વોટર ID, PAN)",
+        "જમીનના રેકોર્ડ (7/12, 8-A) અથવા ભાગીયા કરાર",
+        "પાસપોર્ટ સાઈઝ ફોટો",
+        "પશુપાલન/મત્સ્યપાલન પુરાવો (જો લાગુ હોય તો)"
+      ]
+    },
+    "application_steps": {
+      "en": [
+        "Check scheme details on myscheme.gov.in or visit your nearest commercial bank, RRB, or cooperative bank.",
+        "Submit the KCC form with KYC, land records, and photographs.",
+        "Bank verifies records and issues the KCC loan limit and card."
+      ],
+      "hi": [
+        "myscheme.gov.in पर जानकारी देखें या नजदीकी कमर्शियल, ग्रामीण या सहकारी बैंक शाखा जाएं।",
+        "KYC, जमीन के कागज और फोटो के साथ KCC फॉर्म जमा करें।",
+        "सत्यापन के बाद बैंक ऋण सीमा और किसान क्रेडिट कार्ड जारी करेगा।"
+      ],
+      "gu": [
+        "myscheme.gov.in પર વિગતો તપાસો અથવા નજીકની બેંક/સહકારી બેંકનો સંપર્ક કરો.",
+        "KYC, જમીનના દસ્તાવેજો અને ફોટા સાથે KCC ફોર્મ જમા કરો.",
+        "ચકાસણી પછી બેંક ધિરાણ મર્યાદા અને KCC કાર્ડ આપશે."
+      ]
+    },
+    "keywords": [
+      "kcc", "kisan credit card", "loan", "credit", "4%", "interest", "dairy", "animal husbandry", "fisheries",
+      "किसान क्रेडिट कार्ड", "लोन", "ऋण", "ब्याज", "डेयरी", "पशुपालन", "મત્સ્યપાલન", "લોન", "ધિરાણ", "વ્યાજ", "ડેરી", "પશુપાલન"
+    ],
+    "rules": [
+      {
+        "field": "is_farmer",
+        "operator": "bool_true",
+        "label": {
+          "en": "Farmer (owner, tenant, sharecropper) or allied agri worker",
+          "hi": "किसान (मालिक/बटाईदार) या पशुपालन/डेयरी/मत्स्य पालक",
+          "gu": "ખેડૂત (માલિક/ભાગીયા) અથવા પશુપાલન/ડેરી/મત્સ્યપાલન"
+        }
+      }
+    ],
+    "source": {
+      "portal_name": "myScheme Official Portal (GoI)",
+      "portal_url": "https://www.myscheme.gov.in",
+      "helplines": [],
+      "support_note": "Apply through your nearest Commercial Bank, Regional Rural Bank (RRB), Cooperative Bank, or integrated Jan Samarth links listed on myscheme.gov.in.",
+      "verified_date": "2026-12-29"
+    }
+  },
+  {
+    "id": "pm-kmy",
+    "short_name": "PM-KMY",
+    "category": "Pension & Social Security",
+    "scope": "central",
+    "states": [],
+    "name": {
+      "en": "Pradhan Mantri Kisan Maandhan Yojana (PM-KMY)",
+      "hi": "प्रधानमंत्री किसान मानधन योजना (पीएम-केएमवाई)",
+      "gu": "પ્રધાનમંત્રી કિસાન માનધન યોજના (PM-KMY)"
+    },
+    "summary": {
+      "en": "Voluntary contributory old-age pension scheme giving small and marginal farmers (up to 2 hectares) an assured ₹3,000 monthly pension after age 60.",
+      "hi": "छोटे और सीमांत किसानों (2 हेक्टेयर तक जमीन) के लिए 60 वर्ष की उम्र के बाद ₹3,000 मासिक पेंशन की स्वैच्छिक योजना।",
+      "gu": "નાના અને સીમાંત ખેડૂતો (2 હેક્ટર સુધીની જમીન) માટે 60 વર્ષ પછી ₹3,000 માસિક પેન્શન આપતી સ્વૈચ્છિક યોજના."
+    },
+    "benefits": {
+      "en": [
+        "Assured ₹3,000/month pension after attaining 60 years of age.",
+        "Monthly contribution of ₹55 to ₹200 (based on entry age), equally matched by Central Government.",
+        "50% family pension payable to the surviving spouse if the pensioner passes away.",
+        "PM-KISAN beneficiaries can opt for automatic deduction from their PM-KISAN installment."
+      ],
+      "hi": [
+        "60 वर्ष की उम्र पूरी होने पर ₹3,000 प्रति माह सुनिश्चित पेंशन।",
+        "प्रवेश आयु के अनुसार ₹55 से ₹200 मासिक अंशदान, बराबर राशि केंद्र सरकार देती है।",
+        "मृत्यु के बाद जीवनसाथी को 50% पारिवारिक पेंशन।",
+        "पीएम-किसान लाभार्थी सीधे अपनी किश्त से अंशदान कटवा सकते हैं।"
+      ],
+      "gu": [
+        "60 વર્ષની ઉંમર પછી દર મહિને ₹3,000 નું નિશ્ચિત પેન્શન.",
+        "પ્રવેશ ઉંમર મુજબ ₹55 થી ₹200 માસિક યોગદાન; સરકાર તેટલી જ રકમ ઉમેરે છે.",
+        "મૃત્યુ પછી જીવનસાથીને 50% ફેમિલી પેન્શન.",
+        "PM-KISAN લાભાર્થીઓ પોતાના હપ્તામાંથી સીધું યોગદાન આપી શકે છે."
+      ]
+    },
+    "eligibility_summary": {
+      "en": [
+        "Small and marginal farmers owning up to 2 hectares of cultivable land.",
+        "Entry age between 18 and 40 years."
+      ],
+      "hi": [
+        "2 हेक्टेयर तक खेती योग्य जमीन वाले छोटे और सीमांत किसान।",
+        "आयु 18 से 40 वर्ष के बीच होनी चाहिए।"
+      ],
+      "gu": [
+        "2 હેક્ટર સુધીની ખેતીલાયક જમીન ધરાવતા નાના અને સીમાંત ખેડૂતો.",
+        "ઉંમર 18 થી 40 વર્ષની વચ્ચે હોવી જોઈએ."
+      ]
+    },
+    "exclusions": {
+      "en": [
+        "Covered under NPS, ESIC, EPFO, PM-SYM, or PM-LVM.",
+        "Institutional landholders, govt/PSU employees, income taxpayers, and registered professionals."
+      ],
+      "hi": [
+        "NPS, ESIC, EPFO, PM-SYM या PM-LVM में शामिल व्यक्ति।",
+        "संस्थागत भूमिधारक, सरकारी कर्मचारी, आयकर दाता और पेशेवर।"
+      ],
+      "gu": [
+        "NPS, ESIC, EPFO, PM-SYM અથવા PM-LVM હેઠળ આવરી લેવાયેલા વ્યક્તિઓ.",
+        "સરકારી કર્મચારીઓ, આવકવેરો ભરનારા અને સંસ્થાકીય જમીનધારકો."
+      ]
+    },
+    "documents": {
+      "en": [
+        "Aadhaar Card",
+        "Savings Bank Account Passbook / account details (for auto-debit)",
+        "Land records proving ownership up to 2 hectares",
+        "Mobile number linked with Aadhaar"
+      ],
+      "hi": [
+        "आधार कार्ड",
+        "बचत बैंक खाता पासबुक विवरण (ऑटो-डेबिट के लिए)",
+        "2 हेक्टेयर तक जमीन के कागजात",
+        "आधार से लिंक मोबाइल नंबर"
+      ],
+      "gu": [
+        "આધાર કાર્ડ",
+        "બચત બેંક ખાતાની પાસબુક (ઓટો-ડેબિટ માટે)",
+        "2 હેક્ટર સુધીની જમીનના રેકોર્ડ",
+        "આધાર લિંક મોબાઇલ નંબર"
+      ]
+    },
+    "application_steps": {
+      "en": [
+        "Visit your nearest Common Service Centre (CSC) free of cost with Aadhaar and bank passbook, or self-register at pmkmy.gov.in.",
+        "Complete Aadhaar authentication and set up auto-debit mandate.",
+        "Receive your Kisan Pension Account Number and card."
+      ],
+      "hi": [
+        "आधार और बैंक पासबुक लेकर नजदीकी CSC केंद्र जाएं (निःशुल्क पंजीकरण) या pmkmy.gov.in पर ऑनलाइन पंजीकरण करें।",
+        "आधार सत्यापन और ऑटो-डेबिट सेट करें।",
+        "अपना किसान पेंशन खाता नंबर प्राप्त करें।"
+      ],
+      "gu": [
+        "આધાર અને બેંક પાસબુક સાથે નજીકના CSC કેન્દ્ર જાઓ અથવા pmkmy.gov.in પર નોંધણી કરો.",
+        "આધાર ચકાસણી અને ઓટો-ડેબિટ મેન્ડેટ પૂર્ણ કરો.",
+        "તમારો કિસાન પેન્શન એકાઉન્ટ નંબર મેળવો."
+      ]
+    },
+    "keywords": [
+      "pm kmy", "pmkmy", "maandhan", "pension", "3000", "old age", "60", "small farmer", "marginal",
+      "मानधन", "पेंशन", "बुढ़ापा", "3000 रुपये", "માનધન", "પેન્શન", "વૃદ્ધાવસ્થા", "3000 રૂપિયા"
+    ],
+    "rules": [
+      {
+        "field": "owns_land",
+        "operator": "bool_true",
+        "label": {
+          "en": "Owns cultivable land",
+          "hi": "खेती योग्य जमीन का मालिक हो",
+          "gu": "ખેતીલાયક જમીનની માલિકી હોય"
+        }
+      },
+      {
+        "field": "land_hectares",
+        "operator": "lte",
+        "value": 2.0,
+        "label": {
+          "en": "Landholding up to 2 hectares (Small & Marginal Farmer)",
+          "hi": "जमीन 2 हेक्टेयर या उससे कम हो",
+          "gu": "જમીન 2 હેક્ટર કે તેથી ઓછી હોય"
+        }
+      },
+      {
+        "field": "age",
+        "operator": "gte",
+        "value": 18,
+        "label": {
+          "en": "Age at least 18 years",
+          "hi": "आयु कम से कम 18 वर्ष",
+          "gu": "ઉંમર ઓછામાં ઓછી 18 વર્ષ"
+        }
+      },
+      {
+        "field": "age",
+        "operator": "lte",
+        "value": 40,
+        "label": {
+          "en": "Entry age 40 years or below",
+          "hi": "प्रवेश आयु 40 वर्ष या कम",
+          "gu": "પ્રવેશ ઉંમર 40 વર્ષ કે તેથી ઓછી"
+        }
+      },
+      {
+        "field": "covered_by_nps_esic_epfo",
+        "operator": "bool_false",
+        "is_exclusion": true,
+        "label": {
+          "en": "Not already covered under NPS/ESIC/EPFO",
+          "hi": "NPS/ESIC/EPFO में शामिल नहीं होना चाहिए",
+          "gu": "NPS/ESIC/EPFO હેઠળ આવરી લેવાયેલા ન હોવા જોઈએ"
+        }
+      },
+      {
+        "field": "is_income_tax_payer",
+        "operator": "bool_false",
+        "is_exclusion": true,
+        "label": {
+          "en": "Not an income tax payer",
+          "hi": "आयकर दाता नहीं होना चाहिए",
+          "gu": "આવકવેરો ભરનાર ન હોવા જોઈએ"
+        }
+      }
+    ],
+    "source": {
+      "portal_name": "PM-KMY Official Portal (GoI)",
+      "portal_url": "https://pmkmy.gov.in",
+      "helplines": [],
+      "support_note": "Free enrollment is available at Common Service Centres (CSCs) nationwide.",
+      "verified_date": "2026-12-29"
+    }
+  },
+  {
+    "id": "pm-kusum",
+    "short_name": "PM-KUSUM",
+    "category": "Solar & Energy",
+    "scope": "central",
+    "states": [],
+    "name": {
+      "en": "PM-KUSUM (Solar Pumps & Energy Scheme)",
+      "hi": "पीएम-कुसुम (सोलर पंप और ऊर्जा योजना)",
+      "gu": "PM-KUSUM (સોલાર પંપ અને ઊર્જા યોજના)"
+    },
+    "summary": {
+      "en": "MNRE scheme supporting farmers with standalone off-grid solar water pumps, solarization of grid-connected pumps, and small solar power plants on barren/agricultural land.",
+      "hi": "किसानों को सब्सिडी पर सोलर वाटर पंप, बिजली पंपों के सोलराइजेशन और खेत पर सौर ऊर्जा संयंत्र लगाने में मदद करने वाली MNRE योजना।",
+      "gu": "ખેડૂતોને સોલાર વોટર પંપ, ગ્રીડ પંપના સોલારાઇઝેશન અને બંજર/ખેતીની જમીન પર સોલાર પ્લાન્ટ માટે સહાય આપતી MNRE યોજના."
+    },
+    "benefits": {
+      "en": [
+        "Component A: Small solar power plants (500 kW to 2 MW) selling power to local DISCOM.",
+        "Component B: Standalone off-grid solar water pumps (up to 7.5 HP).",
+        "Component C: Solarization of existing grid-connected agricultural pumps.",
+        "Central subsidy typically 30%–50% of benchmark cost (varies by component/state), often paired with state subsidy and bank loans."
+      ],
+      "hi": [
+        "कंपोनेंट A: बंजर/कृषि भूमि पर 500 kW से 2 MW सौर ऊर्जा संयंत्र।",
+        "कंपोनेंट B: 7.5 HP तक के ऑफ-ग्रिड सोलर वाटर पंप।",
+        "कंपोनेंट C: मौजूदा बिजली पंपों का सोलराइजेशन।",
+        "केंद्र सरकार से सामान्यतः 30%–50% तक सब्सिडी (राज्य के अनुसार भिन्न)।"
+      ],
+      "gu": [
+        "ઘટક A: ખેતી કે બંજર જમીન પર 500 kW થી 2 MW સોલાર પાવર પ્લાન્ટ.",
+        "ઘટક B: 7.5 HP સુધીના સ્ટેન્ડઅલોન સોલાર વોટર પંપ.",
+        "ઘટક C: હાલના ગ્રીડ-કનેક્ટેડ કૃષિ પંપનું સોલારાઇઝેશન.",
+        "બેન્ચમાર્ક ખર્ચના સામાન્ય રીતે 30%–50% કેન્દ્ર સબસિડી (રાજ્ય પ્રમાણે અલગ)."
+      ]
+    },
+    "eligibility_summary": {
+      "en": [
+        "Individual farmers, groups of farmers, cooperatives, Panchayats, FPOs, and WUAs.",
+        "Reliable water source (borewell/open well/tubewell) required for solar pump components."
+      ],
+      "hi": [
+        "व्यक्तिगत किसान, किसान समूह, सहकारी समितियां, पंचायतें, FPO और WUA।",
+        "सोलर पंप के लिए बोरवेल/कुएं जैसा जल स्रोत आवश्यक।"
+      ],
+      "gu": [
+        "વ્યક્તિગત ખેડૂતો, ખેડૂત જૂથો, સહકારી મંડળીઓ, પંચાયતો અને FPO.",
+        "સોલાર પંપ માટે બોરવેલ/કૂવો જેવો પાણીનો સ્ત્રોત જરૂરી."
+      ]
+    },
+    "exclusions": {
+      "en": [
+        "Beware of fake .org/.com/.in websites charging registration fees; apply only via official .gov.in state nodal portals."
+      ],
+      "hi": [
+        "फर्जी वेबसाइटों (.org/.com) से सावधान रहें; केवल आधिकारिक .gov.in राज्य पोर्टल से आवेदन करें।"
+      ],
+      "gu": [
+        "નકલી વેબસાઇટોથી સાવચેત રહો; ફક્ત સત્તાવાર .gov.in રાજ્ય પોર્ટલ દ્વારા જ અરજી કરો."
+      ]
+    },
+    "documents": {
+      "en": [
+        "Aadhaar Card",
+        "Land ownership documents (Khata / Khasra / 7-12)",
+        "Bank Passbook / cancelled cheque",
+        "Water source / existing electricity connection proof (for Component C)"
+      ],
+      "hi": [
+        "आधार कार्ड",
+        "जमीन के मालिकाना कागजात",
+        "बैंक पासबुक / कैंसिल चेक",
+        "जल स्रोत या मौजूदा बिजली कनेक्शन का प्रमाण (कंपोनेंट C के लिए)"
+      ],
+      "gu": [
+        "આધાર કાર્ડ",
+        "જમીનના માલિકીના દસ્તાવેજો (7/12, 8-A)",
+        "બેંક પાસબુક / કેન્સલ ચેક",
+        "પાણીના સ્ત્રોત અથવા વીજ જોડાણનો પુરાવો (ઘટક C માટે)"
+      ]
+    },
+    "application_steps": {
+      "en": [
+        "Check official scheme info on pmkusum.mnre.gov.in or mnre.gov.in.",
+        "Apply through your designated State Renewable Energy Development Agency portal (official .gov.in site).",
+        "After approval, deposit the farmer share and coordinate installation with the empanelled vendor."
+      ],
+      "hi": [
+        "pmkusum.mnre.gov.in या mnre.gov.in पर आधिकारिक जानकारी देखें।",
+        "अपने राज्य की नामित नवीकरणीय ऊर्जा एजेंसी के आधिकारिक पोर्टल पर आवेदन करें।",
+        "मंजूरी के बाद किसान अंश जमा करके अधिकृत विक्रेता से स्थापना करवाएं।"
+      ],
+      "gu": [
+        "pmkusum.mnre.gov.in અથવા mnre.gov.in પર સત્તાવાર માહિતી જુઓ.",
+        "તમારા રાજ્યની અધિકૃત રિન્યુએબલ એનર્જી એજન્સીના પોર્ટલ પર અરજી કરો.",
+        "મંજૂરી પછી ખેડૂત હિસ્સો જમા કરી માન્ય વેન્ડર પાસે સ્થાપના કરાવો."
+      ]
+    },
+    "keywords": [
+      "pm kusum", "kusum", "solar", "solar pump", "irrigation", "electricity", "diesel", "mnre", "1800-180-3333",
+      "सोलर पंप", "कुसुम", "सौर ऊर्जा", "सिंचाई", "બોરવેલ", "સોલાર પંપ", "કુસુમ", "સૌર ઊર્જા", "સિંચાઈ"
+    ],
+    "rules": [
+      {
+        "field": "owns_land",
+        "operator": "bool_true",
+        "label": {
+          "en": "Owns agricultural or barren land",
+          "hi": "कृषि या बंजर जमीन का मालिक हो",
+          "gu": "ખેતીલાયક કે બંજર જમીનની માલિકી હોય"
+        }
+      },
+      {
+        "field": "has_water_source",
+        "operator": "bool_true",
+        "required": false,
+        "label": {
+          "en": "Has a reliable water source (borewell/well) for solar pump",
+          "hi": "सोलर पंप के लिए जल स्रोत (बोरवेल/कुआं) उपलब्ध",
+          "gu": "સોલાર પંપ માટે પાણીનો સ્ત્રોત (બોરવેલ/કૂવો) ઉપલબ્ધ"
+        }
+      }
+    ],
+    "source": {
+      "portal_name": "MNRE PM-KUSUM Official Portal",
+      "portal_url": "https://pmkusum.mnre.gov.in",
+      "helplines": ["1800-180-3333"],
+      "support_note": "MNRE Toll-Free Helpline: 1800-180-3333. Never pay fees on unofficial .org/.com websites.",
+      "verified_date": "2026-12-29"
+    }
+  },
+  {
+    "id": "soil-health-card",
+    "short_name": "Soil Health Card",
+    "category": "Soil & Advisory",
+    "scope": "central",
+    "states": [],
+    "name": {
+      "en": "Soil Health Card Scheme (SHC)",
+      "hi": "मृदा स्वास्थ्य कार्ड योजना (सॉइल हेल्थ कार्ड)",
+      "gu": "સોઇલ હેલ્થ કાર્ડ યોજના (જમીન ચકાસણી)"
+    },
+    "summary": {
+      "en": "Provides farmers with a nutrient report of their farm soil across 12 parameters every 3 years along with crop-specific fertilizer recommendations.",
+      "hi": "हर 3 साल में मिट्टी के 12 पोषक तत्वों की जांच रिपोर्ट और उचित खाद व फसल सलाह प्रदान करने वाली सरकारी योजना।",
+      "gu": "દર 3 વર્ષે ખેતરની માટીના 12 પરિમાણોની ચકાસણી કરી ખાતર અને પાક અંગે વૈજ્ઞાનિક સલાહ આપતી યોજના."
+    },
+    "benefits": {
+      "en": [
+        "Tests 12 soil parameters: N, P, K, Sulphur, Zinc, Iron, Copper, Manganese, Boron, pH, EC, and Organic Carbon.",
+        "Crop-wise fertilizer and nutrient recommendations to reduce unnecessary input costs.",
+        "Updated every 3 years per farm plot."
+      ],
+      "hi": [
+        "मिट्टी के 12 मानकों (N, P, K, सल्फर, जिंक, आयरन, कॉपर, मैंगनीज, बोरॉन, pH, EC, ऑर्गेनिक कार्बन) की जांच।",
+        "फसल के अनुसार खाद की सही मात्रा की सलाह।",
+        "हर 3 साल में खेत की मिट्टी का पुन: परीक्षण।"
+      ],
+      "gu": [
+        "માટીના 12 પરિમાણો (N, P, K, સલ્ફર, ઝિંક, આયર્ન, કોપર, મેંગેનીઝ, બોરોન, pH, EC, ઓર્ગેનિક કાર્બન) ની ચકાસણી.",
+        "પાક મુજબ યોગ્ય ખાતરના ઉપયોગની સલાહ.",
+        "દર 3 વર્ષે ફરીથી જમીન ચકાસણી."
+      ]
+    },
+    "eligibility_summary": {
+      "en": [
+        "All farmers across India owning agricultural land are eligible."
+      ],
+      "hi": [
+        "भारत के सभी कृषि भूमि वाले किसान पात्र हैं।"
+      ],
+      "gu": [
+        "ભારતના તમામ ખેતીલાયક જમીન ધરાવતા ખેડૂતો પાત્ર છે."
+      ]
+    },
+    "exclusions": {
+      "en": [],
+      "hi": [],
+      "gu": []
+    },
+    "documents": {
+      "en": [
+        "Aadhaar Card or government photo ID",
+        "Land survey / Khata number (for geo-tagged sample linking)",
+        "Active mobile number (for SMS alerts and downloading PDF card)"
+      ],
+      "hi": [
+        "आधार कार्ड या सरकारी पहचान पत्र",
+        "खेत का सर्वे/खाता नंबर",
+        "सक्रिय मोबाइल नंबर (SMS और PDF कार्ड के लिए)"
+      ],
+      "gu": [
+        "આધાર કાર્ડ અથવા સરકારી ઓળખપત્ર",
+        "જમીનનો સર્વે/ખાતા નંબર",
+        "સક્રિય મોબાઇલ નંબર (SMS અને PDF ડાઉનલોડ માટે)"
+      ]
+    },
+    "application_steps": {
+      "en": [
+        "Contact your village Krishi Sahayak, Block Agriculture Officer, or District Agriculture Office for geo-tagged soil sample collection.",
+        "Sample is tested at a government-recognized Soil Testing Laboratory (STL).",
+        "Download the Soil Health Card PDF from soilhealth.dac.gov.in using your State, District, and registered mobile or sample number."
+      ],
+      "hi": [
+        "अपने गांव के कृषि सहायक या जिला कृषि कार्यालय से मिट्टी के नमूने के संग्रह के लिए संपर्क करें।",
+        "सरकारी प्रयोगशाला में जांच के बाद रिपोर्ट पोर्टल पर अपलोड होती है।",
+        "soilhealth.dac.gov.in पर मोबाइल नंबर या सैंपल नंबर से कार्ड PDF डाउनलोड करें।"
+      ],
+      "gu": [
+        "તમારા ગામના કૃષિ સહાયક અથવા જિલ્લા ખેતીવાડી કચેરીનો સંપર્ક કરી માટીના નમૂનાની ચકાસણી કરાવો.",
+        "સરકારી લેબોરેટરીમાં ચકાસણી પછી રિપોર્ટ પોર્ટલ પર અપલોડ થાય છે.",
+        "soilhealth.dac.gov.in પરથી મોબાઇલ નંબર અથવા સેમ્પલ નંબર દ્વારા PDF ડાઉનલોડ કરો."
+      ]
+    },
+    "keywords": [
+      "soil health card", "soil test", "fertilizer", "urea", "npk", "ph", "krishi",
+      "मिट्टी जांच", "मृदा स्वास्थ्य", "खाद", "उर्वरक", "સોઇલ હેલ્થ", "માટી ચકાસણી", "જમીન ચકાસણી", "ખાતર"
+    ],
+    "rules": [
+      {
+        "field": "owns_land",
+        "operator": "bool_true",
+        "label": {
+          "en": "Owns agricultural land for soil testing",
+          "hi": "जांच के लिए कृषि भूमि उपलब्ध हो",
+          "gu": "ચકાસણી માટે ખેતીલાયક જમીન ઉપલબ્ધ હોય"
+        }
+      }
+    ],
+    "source": {
+      "portal_name": "Soil Health Card Official Portal (DAC)",
+      "portal_url": "https://soilhealth.dac.gov.in",
+      "helplines": [],
+      "support_note": "Contact your local District Agriculture Office (DAO) / Block Agriculture Officer / Krishi Sahayak.",
+      "verified_date": "2026-12-29"
+    }
+  },
+  {
+    "id": "pm-jay",
+    "short_name": "PM-JAY",
+    "category": "Healthcare",
+    "scope": "central",
+    "states": [],
+    "name": {
+      "en": "Ayushman Bharat — PM Jan Arogya Yojana (PM-JAY)",
+      "hi": "आयुष्मान भारत — पीएम जन आरोग्य योजना (PM-JAY)",
+      "gu": "આયુષ્માન ભારત — પ્રધાનમંત્રી જન આરોગ્ય યોજના (PM-JAY)"
+    },
+    "summary": {
+      "en": "Health assurance scheme providing up to ₹5 lakh per family per year for cashless secondary and tertiary hospitalization at empanelled hospitals. Also covers all senior citizens aged 70+.",
+      "hi": "पंजीकृत अस्पतालों में प्रति परिवार प्रति वर्ष ₹5 लाख तक का कैशलेस इलाज प्रदान करने वाली स्वास्थ्य योजना। 70 वर्ष से अधिक के सभी वरिष्ठ नागरिक भी पात्र हैं।",
+      "gu": "માન્ય હોસ્પિટલોમાં દર વર્ષે પરિવાર દીઠ ₹5 લાખ સુધીની કેશલેસ સારવાર આપતી આરોગ્ય યોજના. 70+ વર્ષના તમામ વરિષ્ઠ નાગરિકો પણ પાત્ર છે."
+    },
+    "benefits": {
+      "en": [
+        "Up to ₹5,00,000 per family per year for secondary and tertiary hospitalization.",
+        "100% cashless and paperless across empanelled public and private hospitals nationwide.",
+        "Covers pre-hospitalization, diagnostics, medicines, and post-hospitalization follow-up.",
+        "All senior citizens aged 70+ are eligible irrespective of income status."
+      ],
+      "hi": [
+        "प्रति परिवार प्रति वर्ष ₹5,00,000 तक का अस्पताल में भर्ती इलाज।",
+        "देश भर के सूचीबद्ध सरकारी और निजी अस्पतालों में कैशलेस और पेपरलेस सेवा।",
+        "जांच, दवाइयां और भर्ती से पहले व बाद का खर्च शामिल।",
+        "70 वर्ष और उससे अधिक के सभी वरिष्ठ नागरिक आय सीमा के बिना पात्र।"
+      ],
+      "gu": [
+        "દર વર્ષે પરિવાર દીઠ ₹5,00,000 સુધીનું હોસ્પિટલાઇઝેશન કવચ.",
+        "દેશભરની માન્ય સરકારી અને ખાનગી હોસ્પિટલોમાં કેશલેસ સારવાર.",
+        "દવાઓ, તપાસ અને સારવાર પહેલાં/પછીનો ખર્ચ સામેલ.",
+        "70 વર્ષ કે તેથી વધુ ઉંમરના તમામ વરિષ્ઠ નાગરિકો પાત્ર."
+      ]
+    },
+    "eligibility_summary": {
+      "en": [
+        "Rural households meeting SECC deprivation criteria (D1–D7) or predefined urban occupational groups.",
+        "All senior citizens aged 70 years and above regardless of socio-economic status."
+      ],
+      "hi": [
+        "SECC वंचन मानदंड (D1–D7) पूरे करने वाले ग्रामीण परिवार।",
+        "70 वर्ष या अधिक आयु के सभी वरिष्ठ नागरिक।"
+      ],
+      "gu": [
+        "SECC માપદંડ (D1–D7) પૂરા કરતા ગ્રામીણ પરિવારો.",
+        "70 વર્ષ કે તેથી વધુ ઉંમરના તમામ વરિષ્ઠ નાગરિકો."
+      ]
+    },
+    "exclusions": {
+      "en": [
+        "Households not listed in SECC/state PM-JAY database (unless aged 70+)."
+      ],
+      "hi": [
+        "जो परिवार SECC/राज्य डेटाबेस में सूचीबद्ध नहीं हैं (70+ वरिष्ठ नागरिकों को छोड़कर)।"
+      ],
+      "gu": [
+        "SECC/રાજ્ય ડેટાબેઝમાં ન આવતા પરિવારો (70+ વરિષ્ઠ નાગરિકો સિવાય)."
+      ]
+    },
+    "documents": {
+      "en": [
+        "Aadhaar Card (mandatory for e-KYC)",
+        "Ration Card / Family ID document (for family verification)",
+        "Mobile number linked with Aadhaar",
+        "Age proof (for 70+ senior citizen enrollment)"
+      ],
+      "hi": [
+        "आधार कार्ड (e-KYC के लिए अनिवार्य)",
+        "राशन कार्ड / परिवार पहचान दस्तावेज",
+        "आधार से लिंक मोबाइल नंबर",
+        "उम्र का प्रमाण (70+ वरिष्ठ नागरिकों के लिए)"
+      ],
+      "gu": [
+        "આધાર કાર્ડ (e-KYC માટે ફરજિયાત)",
+        "રેશન કાર્ડ / પરિવાર ઓળખ દસ્તાવેજ",
+        "આધાર લિંક મોબાઇલ નંબર",
+        "ઉંમરનો પુરાવો (70+ વરિષ્ઠ નાગરિકો માટે)"
+      ]
+    },
+    "application_steps": {
+      "en": [
+        "Check eligibility at beneficiary.nha.gov.in, pmjay.gov.in, or on the official Ayushman App.",
+        "Complete Aadhaar e-KYC online or at a CSC / empanelled hospital Ayushman Mitra desk.",
+        "Download your Ayushman card and search nearby hospitals at hospitals.pmjay.gov.in."
+      ],
+      "hi": [
+        "beneficiary.nha.gov.in, pmjay.gov.in या Ayushman ऐप पर अपनी पात्रता जांचें।",
+        "ऑनलाइन या CSC / अस्पताल के आयुष्मान मित्र डेस्क पर e-KYC पूरा करें।",
+        "आयुष्मान कार्ड डाउनलोड करें और hospitals.pmjay.gov.in पर अस्पताल खोजें।"
+      ],
+      "gu": [
+        "beneficiary.nha.gov.in, pmjay.gov.in અથવા Ayushman એપ પર પાત્રતા તપાસો.",
+        "ઓનલાઇન અથવા CSC / હોસ્પિટલના આયુષ્માન મિત્ર ડેસ્ક પર e-KYC કરાવો.",
+        "આયુષ્માન કાર્ડ ડાઉનલોડ કરો અને hospitals.pmjay.gov.in પર હોસ્પિટલ શોધો."
+      ]
+    },
+    "keywords": [
+      "ayushman", "pmjay", "pm-jay", "health", "hospital", "5 lakh", "medical", "senior citizen", "14555",
+      "आयुष्मान", "स्वास्थ्य", "अस्पताल", "इलाज", "5 लाख", "આયુષ્માન", "આરોગ્ય", "હોસ્પિટલ", "સારવાર", "5 લાખ"
+    ],
+    "rules": [
+      {
+        "field": "is_bpl_or_secc_deprived",
+        "operator": "bool_true",
+        "required": false,
+        "label": {
+          "en": "Covered under SECC deprivation criteria (or senior citizen aged 70+)",
+          "hi": "SECC वंचन सूची में शामिल (या 70+ वरिष्ठ नागरिक)",
+          "gu": "SECC માપદંડમાં સામેલ (અથવા 70+ વરિષ્ઠ નાગરિક)"
+        }
+      },
+      {
+        "field": "age",
+        "operator": "gte",
+        "value": 70,
+        "required": false,
+        "label": {
+          "en": "Senior citizen aged 70+ (universally eligible regardless of income)",
+          "hi": "70+ वर्ष के वरिष्ठ नागरिक (आय सीमा के बिना पात्र)",
+          "gu": "70+ વર્ષના વરિષ્ઠ નાગરિક (આવક મર્યાદા વગર પાત્ર)"
+        }
+      }
+    ],
+    "source": {
+      "portal_name": "Ayushman Bharat PM-JAY Official Portal",
+      "portal_url": "https://pmjay.gov.in",
+      "helplines": ["14555", "1800-111-565"],
+      "support_note": "Check status at https://beneficiary.nha.gov.in and hospitals at https://hospitals.pmjay.gov.in.",
+      "verified_date": "2026-12-29"
+    }
+  },
+  {
+    "id": "pmay-g",
+    "short_name": "PMAY-G",
+    "category": "Rural Housing",
+    "scope": "central",
+    "states": [],
+    "name": {
+      "en": "Pradhan Mantri Awaas Yojana — Gramin (PMAY-G)",
+      "hi": "प्रधानमंत्री आवास योजना — ग्रामीण (PMAY-G)",
+      "gu": "પ્રધાનમંત્રી આવાસ યોજના — ગ્રામીણ (PMAY-G)"
+    },
+    "summary": {
+      "en": "Provides financial assistance to houseless and kutcha-house rural families to build a pucca house with basic amenities, with convergence support from MGNREGA and SBM-G.",
+      "hi": "बेघर या कच्चे मकान वाले ग्रामीण परिवारों को पक्का मकान बनाने के लिए सीधी वित्तीय सहायता प्रदान करने वाली योजना।",
+      "gu": "ઘરવિહોણા અથવા કાચા મકાનમાં રહેતા ગ્રામીણ પરિવારોને પાકું મકાન બનાવવા સીધી આર્થિક સહાય આપતી યોજના."
+    },
+    "benefits": {
+      "en": [
+        "₹1,20,000 unit assistance in plain areas; ₹1,30,000 in hilly, difficult, IAP, and tribal areas.",
+        "Convergence with MGNREGA for 90–95 days of unskilled wage work for construction.",
+        "₹12,000 assistance for household toilet construction under Swachh Bharat Mission-Gramin (SBM-G).",
+        "Optional institutional loan facility up to ₹70,000."
+      ],
+      "hi": [
+        "मैदानी क्षेत्रों में ₹1,20,000 और पहाड़ी/दुर्गम/आदिवासी क्षेत्रों में ₹1,30,000 की सहायता।",
+        "मकान निर्माण के लिए मनरेगा से 90–95 दिन का रोजगार।",
+        "स्वच्छ भारत मिशन-ग्रामीण (SBM-G) के तहत शौचालय के लिए ₹12,000।",
+        "₹70,000 तक का वैकल्पिक संस्थागत ऋण।"
+      ],
+      "gu": [
+        "મેદાની વિસ્તારોમાં ₹1,20,000 અને ડુંગરાળ/આદિવાસી/IAP વિસ્તારોમાં ₹1,30,000 ની સહાય.",
+        "મકાન બાંધકામ માટે મનરેગા હેઠળ 90–95 દિવસનું વેતન રોજગાર.",
+        "સ્વચ્છ ભારત મિશન-ગ્રામીણ હેઠળ શૌચાલય માટે ₹12,000 ની સહાય.",
+        "₹70,000 સુધીની વૈકલ્પિક બેંક લોન."
+      ]
+    },
+    "eligibility_summary": {
+      "en": [
+        "Houseless rural households or families living in 0, 1, or 2-room kutcha walls and kutcha roof houses.",
+        "Identified via SECC/Awaas+ surveys and Gram Sabha verification."
+      ],
+      "hi": [
+        "बेघर ग्रामीण परिवार या 0, 1 या 2 कमरों के कच्चे मकान में रहने वाले परिवार।",
+        "SECC/आवास+ सर्वे और ग्राम सभा सत्यापन द्वारा चयनित।"
+      ],
+      "gu": [
+        "ઘરવિહોણા ગ્રામીણ પરિવારો અથવા 0, 1 કે 2 રૂમના કાચા મકાનમાં રહેતા પરિવારો.",
+        "SECC/આવાસ+ સર્વે અને ગ્રામસભા ચકાસણી દ્વારા પસંદગી."
+      ]
+    },
+    "exclusions": {
+      "en": [
+        "Households owning motorized 2/3/4-wheelers, mechanized farm equipment (tractors), or fishing boats.",
+        "Any household member who is a govt employee or pays income/professional tax."
+      ],
+      "hi": [
+        "मोटर वाहन (दो/तीन/चार पहिया) या ट्रैक्टर मालिक परिवार।",
+        "परिवार में सरकारी कर्मचारी या आयकर दाता।"
+      ],
+      "gu": [
+        "મોટર વાહન અથવા ટ્રેક્ટર ધરાવતા પરિવારો.",
+        "સરકારી કર્મચારી અથવા આવકવેરો ભરનાર પરિવાર."
+      ]
+    },
+    "documents": {
+      "en": [
+        "Aadhaar Card (e-KYC consent for adult household members)",
+        "Aadhaar-linked Bank or Post Office Passbook",
+        "MGNREGA Job Card number (if available)",
+        "SBM-G number (if applicable) and active mobile number",
+        "Geo-tagged site photograph taken during field verification"
+      ],
+      "hi": [
+        "आधार कार्ड (वयस्क सदस्यों की सहमति सहित)",
+        "आधार से लिंक बैंक या डाकघर पासबुक",
+        "मनरेगा जॉब कार्ड नंबर (यदि उपलब्ध हो)",
+        "SBM नंबर (यदि लागू हो) और सक्रिय मोबाइल नंबर",
+        "सत्यापन के दौरान ली गई जियो-टैग फोटो"
+      ],
+      "gu": [
+        "આધાર કાર્ડ (પુખ્ત સભ્યોની સંમતિ સાથે)",
+        "આધાર લિંક બેંક અથવા પોસ્ટ ઓફિસ પાસબુક",
+        "મનરેગા જોબ કાર્ડ નંબર (જો હોય તો)",
+        "SBM નંબર (જો લાગુ હોય) અને મોબાઇલ નંબર",
+        "ચકાસણી દરમિયાન લીધેલો જિયો-ટેગ ફોટો"
+      ]
+    },
+    "application_steps": {
+      "en": [
+        "Check if your family is listed on pmayg.nic.in under Stakeholders > IAY/PMAYG Beneficiary.",
+        "For new inclusion or verification, contact your Gram Panchayat Secretary / Block Development Office (BDO) during Awaas+ surveys.",
+        "Funds are released in installments directly via DBT as construction milestones are geo-tagged."
+      ],
+      "hi": [
+        "pmayg.nic.in पर Stakeholders > IAY/PMAYG Beneficiary में अपना नाम जांचें।",
+        "सत्यापन या नए सर्वे के लिए ग्राम पंचायत सचिव या ब्लॉक विकास अधिकारी (BDO) से संपर्क करें।",
+        "निर्माण के चरणों की जियो-टैगिंग के अनुसार किश्तें सीधे बैंक खाते में आती हैं।"
+      ],
+      "gu": [
+        "pmayg.nic.in પર Stakeholders > IAY/PMAYG Beneficiary માં તમારું નામ તપાસો.",
+        "નવી ચકાસણી અથવા સર્વે માટે ગ્રામ પંચાયત તલાટી / તાલુકા વિકાસ અધિકારી (TDO/BDO) નો સંપર્ક કરો.",
+        "બાંધકામના તબક્કાની જિયો-ટેગિંગ બાદ હપ્તા સીધા ખાતામાં જમા થાય છે."
+      ]
+    },
+    "keywords": [
+      "pmay", "pmayg", "awaas", "house", "housing", "pucca house", "kutcha", "120000", "rural housing",
+      "आवास", "पक्का मकान", "घर", "कच्चा मकान", "આવાસ", "પાકું મકાન", "ઘર", "કાચું મકાન"
+    ],
+    "rules": [
+      {
+        "field": "is_rural",
+        "operator": "bool_true",
+        "label": {
+          "en": "Rural household",
+          "hi": "ग्रामीण परिवार हो",
+          "gu": "ગ્રામીણ પરિવાર હોય"
+        }
+      },
+      {
+        "field": "is_kutcha_or_houseless",
+        "operator": "bool_true",
+        "label": {
+          "en": "Houseless or living in a kutcha house",
+          "hi": "बेघर या कच्चे मकान में निवास",
+          "gu": "ઘરવિહોણા અથવા કાચા મકાનમાં નિવાસ"
+        }
+      },
+      {
+        "field": "is_govt_employee",
+        "operator": "bool_false",
+        "is_exclusion": true,
+        "label": {
+          "en": "No government employee in household",
+          "hi": "परिवार में सरकारी कर्मचारी नहीं",
+          "gu": "પરિવારમાં સરકારી કર્મચારી ન હોય"
+        }
+      },
+      {
+        "field": "is_income_tax_payer",
+        "operator": "bool_false",
+        "is_exclusion": true,
+        "label": {
+          "en": "No income tax payer in household",
+          "hi": "परिवार में आयकर दाता नहीं",
+          "gu": "પરિવારમાં આવકવેરો ભરનાર ન હોય"
+        }
+      }
+    ],
+    "source": {
+      "portal_name": "PMAY-G Official Portal (MoRD)",
+      "portal_url": "https://pmayg.nic.in",
+      "helplines": [],
+      "support_note": "Contact your Gram Panchayat or Block Development Office (BDO) for Awaas+ verification.",
+      "verified_date": "2026-12-29"
+    }
+  },
+  {
+    "id": "pmuy",
+    "short_name": "PM Ujjwala 2.0",
+    "category": "Clean Cooking / LPG",
+    "scope": "central",
+    "states": [],
+    "name": {
+      "en": "Pradhan Mantri Ujjwala Yojana 2.0 (PMUY)",
+      "hi": "प्रधानमंत्री उज्ज्वला योजना 2.0 (PMUY)",
+      "gu": "પ્રધાનમંત્રી ઉજ્જવલા યોજના 2.0 (PMUY)"
+    },
+    "summary": {
+      "en": "Provides deposit-free LPG cooking gas connections with free first refill and stove to eligible adult women from poor households without an existing LPG connection.",
+      "hi": "बिना मौजूदा गैस कनेक्शन वाले गरीब परिवारों की वयस्क महिलाओं को बिना सिक्योरिटी डिपॉजिट के मुफ्त LPG कनेक्शन, पहला सिलेंडर और चूल्हा देती है।",
+      "gu": "હાલમાં ગેસ જોડાણ ન ધરાવતા ગરીબ પરિવારોની પુખ્ત મહિલાઓને ડિપોઝિટ-ફ્રી LPG જોડાણ, પ્રથમ રિફિલ અને સ્ટવ આપતી યોજના."
+    },
+    "benefits": {
+      "en": [
+        "Deposit-free LPG connection (14.2 kg or 5 kg cylinder, regulator, hose, booklet) with no installation charges.",
+        "First LPG refill and stove (hot plate) provided free of cost.",
+        "Targeted LPG refill subsidy credited directly to beneficiary bank account as per current policy."
+      ],
+      "hi": [
+        "बिना सुरक्षा जमा के नया LPG कनेक्शन (सिलेंडर, रेगुलेटर, पाइप और पुस्तिका)।",
+        "पहली गैस रिफिल और चूल्हा मुफ्त।",
+        "वर्तमान नीति के अनुसार पात्र लाभार्थियों के बैंक खाते में सीधी रिफिल सब्सिडी।"
+      ],
+      "gu": [
+        "ડિપોઝિટ વગર નવું LPG કનેક્શન (સિલિન્ડર, રેગ્યુલેટર, પાઇપ, બુકલેટ).",
+        "પ્રથમ ગેસ રિફિલ અને સ્ટવ મફત.",
+        "ચાલુ નીતિ મુજબ બેંક ખાતામાં સીધી રિફિલ સબસિડી."
+      ]
+    },
+    "eligibility_summary": {
+      "en": [
+        "Applicant must be an adult woman aged 18 years or older.",
+        "No existing LPG connection from any OMC in the same household.",
+        "Belongs to SC/ST, PMAY-G, AAY, MBC, SECC, tea-garden, forest-dweller, island, or poor household via 14-point deprivation declaration."
+      ],
+      "hi": [
+        "आवेदक 18 वर्ष या अधिक उम्र की वयस्क महिला होनी चाहिए।",
+        "परिवार में पहले से कोई LPG कनेक्शन नहीं होना चाहिए।",
+        "SC/ST, PMAY-G, AAY, MBC, SECC या 14-सूत्रीय घोषणा पत्र के अनुसार गरीब परिवार।"
+      ],
+      "gu": [
+        "અરજદાર 18 વર્ષ કે તેથી વધુ ઉંમરની પુખ્ત મહિલા હોવી જોઈએ.",
+        "પરિવારમાં પહેલેથી કોઈ LPG કનેક્શન ન હોવું જોઈએ.",
+        "SC/ST, PMAY-G, AAY, SECC અથવા 14-મુદ્દાના ઘોષણાપત્ર મુજબ ગરીબ પરિવાર."
+      ]
+    },
+    "exclusions": {
+      "en": [
+        "Male applicants (connection is issued in an adult woman's name).",
+        "Households already holding an LPG connection."
+      ],
+      "hi": [
+        "पुरुष आवेदक (कनेक्शन वयस्क महिला के नाम जारी होता है)।",
+        "जिन परिवारों में पहले से गैस कनेक्शन मौजूद है।"
+      ],
+      "gu": [
+        "પુરુષ અરજદારો (જોડાણ પુખ્ત મહિલાના નામે જ મળે છે).",
+        "જે પરિવારમાં પહેલેથી LPG ગેસ જોડાણ છે."
+      ]
+    },
+    "documents": {
+      "en": [
+        "KYC application form with passport-size photo",
+        "Aadhaar Card of applicant and all adult family members",
+        "Ration Card / State family composition document (or self-declaration for migrants)",
+        "Bank Passbook / cancelled cheque",
+        "Signed 14-point deprivation declaration"
+      ],
+      "hi": [
+        "पासपोर्ट फोटो के साथ KYC आवेदन फॉर्म",
+        "आवेदक और सभी वयस्क परिवार सदस्यों का आधार कार्ड",
+        "राशन कार्ड / परिवार प्रमाण (प्रवासियों के लिए स्व-घोषणा)",
+        "बैंक पासबुक / कैंसिल चेक",
+        "14-सूत्रीय वंचन घोषणा पत्र"
+      ],
+      "gu": [
+        "પાસપોર્ટ ફોટો સાથે KYC ફોર્મ",
+        "અરજદાર અને તમામ પુખ્ત સભ્યોના આધાર કાર્ડ",
+        "રેશન કાર્ડ (સ્થળાંતરિત પરિવારો માટે સ્વ-ઘોષણા)",
+        "બેંક પાસબુક / કેન્સલ ચેક",
+        "14-મુદ્દાનું ઘોષણાપત્ર"
+      ]
+    },
+    "application_steps": {
+      "en": [
+        "Apply online at pmuy.gov.in under 'Apply for New PMUY Connection' selecting Indane, Bharatgas, or HP Gas.",
+        "Alternatively, submit the form and KYC documents at your nearest LPG distributor or CSC.",
+        "Distributor verifies family composition and issues connection after approval."
+      ],
+      "hi": [
+        "pmuy.gov.in पर 'Apply for New PMUY Connection' चुनें (Indane, Bharatgas या HP Gas)।",
+        "या नजदीकी गैस एजेंसी / CSC में KYC दस्तावेज जमा करें।",
+        "सत्यापन के बाद मुफ्त गैस कनेक्शन जारी किया जाता है।"
+      ],
+      "gu": [
+        "pmuy.gov.in પર 'Apply for New PMUY Connection' પસંદ કરો (Indane, Bharatgas અથવા HP Gas).",
+        "અથવા નજીકના ગેસ ડિસ્ટ્રીબ્યુટર / CSC પર ફોર્મ જમા કરો.",
+        "ચકાસણી પછી મફત LPG કનેક્શન આપવામાં આવે છે."
+      ]
+    },
+    "keywords": [
+      "ujjwala", "pmuy", "lpg", "gas", "cylinder", "stove", "women", "14438", "14428",
+      "उज्ज्वला", "गैस", "सिलेंडर", "चूल्हा", "महिला", "ઉજ્જવલા", "ગેસ", "સિલિન્ડર", "મહિલા"
+    ],
+    "rules": [
+      {
+        "field": "gender",
+        "operator": "eq",
+        "value": "female",
+        "label": {
+          "en": "Applicant must be a woman",
+          "hi": "आवेदक महिला होनी चाहिए",
+          "gu": "અરજદાર મહિલા હોવી જોઈએ"
+        }
+      },
+      {
+        "field": "age",
+        "operator": "gte",
+        "value": 18,
+        "label": {
+          "en": "Age 18 years or older",
+          "hi": "उम्र 18 वर्ष या अधिक",
+          "gu": "ઉંમર 18 વર્ષ કે તેથી વધુ"
+        }
+      },
+      {
+        "field": "is_existing_lpg_household",
+        "operator": "bool_false",
+        "is_exclusion": true,
+        "label": {
+          "en": "No existing LPG connection in the household",
+          "hi": "परिवार में पहले से LPG कनेक्शन नहीं होना चाहिए",
+          "gu": "પરિવારમાં પહેલેથી LPG જોડાણ ન હોવું જોઈએ"
+        }
+      },
+      {
+        "field": "is_bpl_or_secc_deprived",
+        "operator": "bool_true",
+        "label": {
+          "en": "Poor / eligible deprivation category household",
+          "hi": "गरीब / पात्र श्रेणी का परिवार",
+          "gu": "ગરીબ / પાત્ર શ્રેણીનો પરિવાર"
+        }
+      }
+    ],
+    "source": {
+      "portal_name": "PM Ujjwala Yojana Official Portal (MoPNG)",
+      "portal_url": "https://www.pmuy.gov.in",
+      "helplines": ["14438", "14428", "1906"],
+      "support_note": "Ujjwala Helpline: 14438. General LPG Helpline: 14428. Emergency Gas Leak: 1906.",
+      "verified_date": "2026-12-29"
+    }
+  },
+  {
+    "id": "mgnrega",
+    "short_name": "MGNREGA",
+    "category": "Rural Employment",
+    "scope": "central",
+    "states": [],
+    "name": {
+      "en": "Mahatma Gandhi NREGA (MGNREGA)",
+      "hi": "महात्मा गांधी राष्ट्रीय ग्रामीण रोजगार गारंटी योजना (मनरेगा)",
+      "gu": "મહાત્મા ગાંધી રાષ્ટ્રીય ગ્રામીણ રોજગાર ગેરંટી યોજના (મનરેગા)"
+    },
+    "summary": {
+      "en": "Legally guarantees at least 100 days of wage employment per financial year to every rural household whose adult members volunteer for unskilled manual work.",
+      "hi": "प्रत्येक ग्रामीण परिवार के वयस्क सदस्यों को अकुशल शारीरिक श्रम के बदले प्रति वित्तीय वर्ष कम से कम 100 दिन के रोजगार की कानूनी गारंटी।",
+      "gu": "ગ્રામીણ પરિવારના પુખ્ત સભ્યોને દર નાણાકીય વર્ષે ઓછામાં ઓછા 100 દિવસના બિનકુશળ રોજગારની કાનૂની ગેરંટી."
+    },
+    "benefits": {
+      "en": [
+        "Minimum 100 days of guaranteed unskilled manual wage work per household per financial year.",
+        "Unemployment allowance entitled if work is not provided within 15 days of demanding work.",
+        "Direct wage payment to bank/post office account via DBT."
+      ],
+      "hi": [
+        "प्रति परिवार प्रति वर्ष न्यूनतम 100 दिन का गारंटीशुदा रोजगार।",
+        "काम मांगने के 15 दिन में काम न मिलने पर बेरोजगारी भत्ता पाने का अधिकार।",
+        "मजदूरी सीधे बैंक/डाकघर खाते में DBT से भुगतान।"
+      ],
+      "gu": [
+        "દર વર્ષે પરિવાર દીઠ ઓછામાં ઓછા 100 દિવસની રોજગારીની ગેરંટી.",
+        "માંગણી કર્યાના 15 દિવસમાં કામ ન મળે તો બેરોજગારી ભથ્થાનો હક.",
+        "વેતન સીધું બેંક/પોસ્ટ ખાતામાં DBT દ્વારા જમા."
+      ]
+    },
+    "eligibility_summary": {
+      "en": [
+        "Rural resident household.",
+        "Adult members (18+) willing to do unskilled manual labor."
+      ],
+      "hi": [
+        "ग्रामीण क्षेत्र का निवासी परिवार।",
+        "18 वर्ष या अधिक के वयस्क सदस्य जो अकुशल काम करने के इच्छुक हों।"
+      ],
+      "gu": [
+        "ગ્રામીણ વિસ્તારનો રહેવાસી પરિવાર.",
+        "18+ વર્ષના પુખ્ત સભ્યો જે બિનકુશળ મજૂરી કરવા તૈયાર હોય."
+      ]
+    },
+    "exclusions": {
+      "en": [
+        "Urban area residents and minors below 18 years."
+      ],
+      "hi": [
+        "शहरी क्षेत्र के निवासी और 18 वर्ष से कम उम्र के व्यक्ति।"
+      ],
+      "gu": [
+        "શહેરી વિસ્તારના રહેવાસીઓ અને 18 વર્ષથી ઓછી ઉંમરના સભ્યો."
+      ]
+    },
+    "documents": {
+      "en": [
+        "Identity proof (Aadhaar Card, Voter ID, or Ration Card)",
+        "Residence & age proof",
+        "Passport-size photographs of adult household members",
+        "Bank or Post Office Passbook (for direct wage transfer)"
+      ],
+      "hi": [
+        "पहचान प्रमाण (आधार, वोटर आईडी या राशन कार्ड)",
+        "निवास और आयु प्रमाण",
+        "वयस्क सदस्यों के पासपोर्ट फोटो",
+        "बैंक या डाकघर पासबुक"
+      ],
+      "gu": [
+        "ઓળખનો પુરાવો (આધાર, વોટર ID અથવા રેશન કાર્ડ)",
+        "રહેઠાણ અને ઉંમરનો પુરાવો",
+        "પુખ્ત સભ્યોના પાસપોર્ટ ફોટા",
+        "બેંક અથવા પોસ્ટ ઓફિસ પાસબુક"
+      ]
+    },
+    "application_steps": {
+      "en": [
+        "Apply for a Job Card at your local Gram Panchayat (written or verbal application).",
+        "After verification, the Gram Panchayat issues the Job Card recording adult members.",
+        "Submit a dated work-demand application; track job cards and muster rolls on nrega.nic.in."
+      ],
+      "hi": [
+        "जॉब कार्ड के लिए अपनी स्थानीय ग्राम पंचायत में आवेदन करें।",
+        "सत्यापन के बाद ग्राम पंचायत जॉब कार्ड जारी करेगी।",
+        "काम की मांग के लिए आवेदन दें; nrega.nic.in पर जॉब कार्ड और मजदूरी स्थिति देखें।"
+      ],
+      "gu": [
+        "જોબ કાર્ડ માટે સ્થાનિક ગ્રામ પંચાયતમાં અરજી કરો.",
+        "ચકાસણી પછી ગ્રામ પંચાયત જોબ કાર્ડ આપશે.",
+        "કામની માંગણીની અરજી આપો; nrega.nic.in પર જોબ કાર્ડ અને મજૂરી તપાસો."
+      ]
+    },
+    "keywords": [
+      "mgnrega", "nrega", "job card", "100 days", "wage", "employment", "work",
+      "मनरेगा", "जॉब कार्ड", "रोजगार", "100 दिन", "मजदूरी", "મનરેગા", "જોબ કાર્ડ", "રોજગારી", "100 દિવસ", "મજૂરી"
+    ],
+    "rules": [
+      {
+        "field": "is_rural",
+        "operator": "bool_true",
+        "label": {
+          "en": "Resides in a rural area",
+          "hi": "ग्रामीण क्षेत्र में निवास",
+          "gu": "ગ્રામીણ વિસ્તારમાં રહેઠાણ"
+        }
+      },
+      {
+        "field": "age",
+        "operator": "gte",
+        "value": 18,
+        "label": {
+          "en": "Adult member aged 18+",
+          "hi": "आयु 18 वर्ष या अधिक",
+          "gu": "ઉંમર 18 વર્ષ કે તેથી વધુ"
+        }
+      },
+      {
+        "field": "willing_manual_work",
+        "operator": "bool_true",
+        "label": {
+          "en": "Willing to perform unskilled manual work",
+          "hi": "अकुशल शारीरिक कार्य करने को इच्छुक",
+          "gu": "બિનકુશળ શારીરિક કાર્ય કરવા તૈયાર"
+        }
+      }
+    ],
+    "source": {
+      "portal_name": "MGNREGA Official Portal (MoRD)",
+      "portal_url": "https://nrega.nic.in",
+      "helplines": [],
+      "support_note": "State & district toll-free helpline numbers are listed under 'Contact Us' on nrega.nic.in.",
+      "verified_date": "2026-12-29"
+    }
+  },
+  {
+    "id": "enam",
+    "short_name": "e-NAM",
+    "category": "Market Access",
+    "scope": "central",
+    "states": [],
+    "name": {
+      "en": "e-NAM (National Agriculture Market)",
+      "hi": "ई-नाम (राष्ट्रीय कृषि बाजार)",
+      "gu": "e-NAM (રાષ્ટ્રીય કૃષિ બજાર)"
+    },
+    "summary": {
+      "en": "Free pan-India electronic trading portal connecting APMC mandis for transparent online bidding, wider buyer access, and direct digital payments to farmers.",
+      "hi": "कृषि उपज मंडियों (APMC) को जोड़ने वाला निःशुल्क ऑनलाइन ट्रेडिंग पोर्टल, जिससे किसानों को पारदर्शी बोली और सीधा डिजिटल भुगतान मिलता है।",
+      "gu": "APMC માર્કેટ યાર્ડને જોડતું મફત ઓનલાઇન ટ્રેડિંગ પોર્ટલ, જે ખેડૂતોને પારદર્શક બોલી અને સીધી ડિજિટલ ચુકવણી આપે છે."
+    },
+    "benefits": {
+      "en": [
+        "100% free farmer registration with no government fee.",
+        "Transparent online competitive bidding with buyers across mandis and states.",
+        "Live mandi price discovery and direct digital bank payments (NEFT/RTGS/UPI)."
+      ],
+      "hi": [
+        "किसान पंजीकरण पूरी तरह निःशुल्क।",
+        "विभिन्न मंडियों और राज्यों के खरीदारों से पारदर्शी ऑनलाइन बोली।",
+        "लाइव मंडी भाव और सीधे बैंक खाते में भुगतान।"
+      ],
+      "gu": [
+        "ખેડૂત નોંધણી સંપૂર્ણપણે મફત.",
+        "અન્ય રાજ્યોના ખરીદદારો સાથે પારદર્શક ઓનલાઇન બોલી.",
+        "લાઈવ માર્કેટ ભાવ અને સીધું બેંક ખાતામાં પેમેન્ટ."
+      ]
+    },
+    "eligibility_summary": {
+      "en": [
+        "Any individual farmer/grower or FPO producing agricultural, horticultural, or allied commodities."
+      ],
+      "hi": [
+        "कृषि, बागवानी या संबद्ध उपज उगाने वाला कोई भी किसान या FPO।"
+      ],
+      "gu": [
+        "ખેતી કે બાગાયતી ઉત્પાદન કરતા કોઈપણ ખેડૂત અથવા FPO."
+      ]
+    },
+    "exclusions": {
+      "en": [],
+      "hi": [],
+      "gu": []
+    },
+    "documents": {
+      "en": [
+        "Identity Proof (Aadhaar Card, Voter ID, PAN, or Driving License)",
+        "Bank Passbook / cancelled cheque (with Account No. and IFSC)",
+        "Valid mobile number (for OTP) and email ID if available"
+      ],
+      "hi": [
+        "पहचान प्रमाण (आधार, वोटर आईडी, पैन या ड्राइविंग लाइसेंस)",
+        "बैंक पासबुक / कैंसिल चेक (खाता संख्या और IFSC सहित)",
+        "OTP के लिए सक्रिय मोबाइल नंबर"
+      ],
+      "gu": [
+        "ઓળખનો પુરાવો (આધાર, વોટર ID, PAN)",
+        "બેંક પાસબુક / કેન્સલ ચેક (IFSC સાથે)",
+        "OTP માટે સક્રિય મોબાઇલ નંબર"
+      ]
+    },
+    "application_steps": {
+      "en": [
+        "Register free at enam.gov.in (Registration > Farmer > Individual User) or on the eNAM app.",
+        "Select your State and local APMC mandi, verify mobile via OTP, and upload KYC/bank details.",
+        "Alternatively, visit your nearest e-NAM integrated APMC mandi gate desk for assisted registration."
+      ],
+      "hi": [
+        "enam.gov.in पर (Registration > Farmer) या eNAM ऐप पर निःशुल्क पंजीकरण करें।",
+        "अपना राज्य और नजदीकी APMC मंडी चुनें, OTP सत्यापित करें और बैंक विवरण भरें।",
+        "या नजदीकी e-NAM मंडी के गेट डेस्क पर जाकर पंजीकरण करवाएं।"
+      ],
+      "gu": [
+        "enam.gov.in પર (Registration > Farmer) અથવા eNAM એપ પર મફત નોંધણી કરો.",
+        "રાજ્ય અને નજીકનું APMC માર્કેટ યાર્ડ પસંદ કરી OTP અને બેંક વિગતો અપલોડ કરો.",
+        "અથવા નજીકના e-NAM APMC ગેટ ડેસ્ક પર સીધી નોંધણી કરાવો."
+      ]
+    },
+    "keywords": [
+      "enam", "e-nam", "mandi", "apmc", "sell crop", "price", "market", "1800 270 0224",
+      "मंडी", "ई-नाम", "फसल बेचें", "भाव", "માર્કેટ યાર્ડ", "મંડી", "પાક વેચાણ", "ભાવ"
+    ],
+    "rules": [
+      {
+        "field": "is_farmer",
+        "operator": "bool_true",
+        "label": {
+          "en": "Produces agricultural or horticultural commodities",
+          "hi": "कृषि या बागवानी उपज का उत्पादक किसान",
+          "gu": "ખેતી અથવા બાગાયતી ઉત્પાદન કરતો ખેડૂત"
+        }
+      }
+    ],
+    "source": {
+      "portal_name": "e-NAM Official Portal (SFAC/MoA&FW)",
+      "portal_url": "https://www.enam.gov.in",
+      "helplines": ["1800-270-0224"],
+      "support_note": "Free registration. Official toll-free helpline: 1800 270 0224.",
+      "verified_date": "2026-12-29"
+    }
+  },
+  {
+    "id": "ikhedut-gujarat",
+    "short_name": "iKhedut (Gujarat)",
+    "category": "State Agri Subsidies",
+    "scope": "state",
+    "states": ["Gujarat"],
+    "name": {
+      "en": "iKhedut Portal — Gujarat Farmer Subsidy Schemes",
+      "hi": "आई-खेड़ूत पोर्टल — गुजरात किसान सब्सिडी योजनाएं",
+      "gu": "આઈ-ખેડૂત પોર્ટલ — ગુજરાત ખેડૂત સબસિડી યોજનાઓ"
+    },
+    "summary": {
+      "en": "Official single-window portal of the Government of Gujarat offering 100+ state subsidies across agriculture (tractors, implements, pipelines), horticulture, animal husbandry, and crop protection fencing.",
+      "hi": "गुजरात सरकार का आधिकारिक एकल-खिड़की पोर्टल जहां ट्रैक्टर, कृषि यंत्र, पाइपलाइन, बागवानी, पशुपालन और तार-बाड़ जैसी 100+ सब्सिडी योजनाओं में आवेदन होता है।",
+      "gu": "ગુજરાત સરકારનું સત્તાવાર પોર્ટલ — ટ્રેક્ટર, ખેત ઓજારો, પાઇપલાઇન, બાગાયત, પશુપાલન અને તારની વાડ જેવી 100+ સબસિડી યોજનાઓ માટે એકમાત્ર પ્લેટફોર્મ."
+    },
+    "benefits": {
+      "en": [
+        "Agriculture subsidies: tractors, cultivators, threshers, seeds, pipelines, and solar pumps.",
+        "Horticulture subsidies: fruit orchards, polyhouse/nethouse, and field covers.",
+        "Animal husbandry subsidies: cattle sheds, milking machines, and chaff cutters.",
+        "Higher preference/subsidy tiers often available for small/marginal, women, and SC/ST farmers."
+      ],
+      "hi": [
+        "कृषि सब्सिडी: ट्रैक्टर, कृषि यंत्र, बीज, पाइपलाइन और सोलर पंप।",
+        "बागवानी सब्सिडी: फलदार पौधे, पॉलीहाउस/नेटहाउस।",
+        "पशुपालन सब्सिडी: पशु शेड, मिल्किंग मशीन, चाफ कटर।",
+        "छोटे/सीमांत, महिला और SC/ST किसानों के लिए विशेष प्राथमिकता।"
+      ],
+      "gu": [
+        "ખેતીવાડી સબસિડી: ટ્રેક્ટર, ઓજારો, બિયારણ, પાઇપલાઇન અને સોલાર પંપ.",
+        "બાગાયત સબસિડી: ફળપાક વાવેતર, પોલીહાઉસ/નેટહાઉસ.",
+        "પશુપાલન સબસિડી: પશુ શેડ, મિલ્કિંગ મશીન, ચાફ કટર.",
+        "નાના/સીમાંત, મહિલા અને SC/ST ખેડૂતોને વધુ સબસિડી/પ્રાથમિકતા."
+      ]
+    },
+    "eligibility_summary": {
+      "en": [
+        "Permanent resident of Gujarat and active agricultural landowner with valid 7/12 and 8-A land records.",
+        "Application windows open seasonally; do not buy equipment before official pre-approval/token."
+      ],
+      "hi": [
+        "गुजरात के स्थायी निवासी और वैध 7/12 व 8-A भूमि रिकॉर्ड वाले किसान।",
+        "आवेदन विंडो मौसमी रूप से खुलती है; पूर्व-मंजूरी से पहले उपकरण न खरीदें।"
+      ],
+      "gu": [
+        "ગુજરાતના કાયમી રહેવાસી અને માન્ય 7/12 તથા 8-A જમીન રેકોર્ડ ધરાવતા ખેડૂત.",
+        "અરજી વિન્ડો સીઝન મુજબ ખુલે છે; પૂર્વ-મંજૂરી પહેલાં સાધન ખરીદશો નહીં."
+      ]
+    },
+    "exclusions": {
+      "en": [
+        "Non-Gujarat residents.",
+        "Applicants who availed a similar high-value subsidy (e.g., tractor) within the scheme lock-in period."
+      ],
+      "hi": [
+        "गुजरात के बाहर के निवासी।",
+        "जिन किसानों ने निर्धारित लॉक-इन अवधि में पहले ही समान सब्सिडी ले ली है।"
+      ],
+      "gu": [
+        "ગુજરાત બહારના રહેવાસીઓ.",
+        "નિર્ધારિત લોક-ઇન સમયગાળામાં પહેલાથી સમાન સબસિડી મેળવેલા ખેડૂતો."
+      ]
+    },
+    "documents": {
+      "en": [
+        "Aadhaar Card (with mobile number linked for OTP)",
+        "7/12 extract (Satbara Utara) and 8-A extract",
+        "Bank Passbook / cancelled cheque (for DBT)",
+        "Caste certificate (if applying under SC/ST quota)",
+        "Ration Card and passport-size photograph"
+      ],
+      "hi": [
+        "आधार कार्ड (OTP हेतु मोबाइल लिंक)",
+        "7/12 उतारा और 8-A नकल",
+        "बैंक पासबुक / कैंसिल चेक",
+        "जाति प्रमाण पत्र (SC/ST के लिए)",
+        "राशन कार्ड और पासपोर्ट साइज फोटो"
+      ],
+      "gu": [
+        "આધાર કાર્ડ (OTP માટે મોબાઇલ લિંક)",
+        "7/12 અને 8-A નો ઉતારો",
+        "બેંક પાસબુક / કેન્સલ ચેક (DBT માટે)",
+        "જાતિનું પ્રમાણપત્ર (SC/ST માટે)",
+        "રેશન કાર્ડ અને પાસપોર્ટ સાઈઝ ફોટો"
+      ]
+    },
+    "application_steps": {
+      "en": [
+        "Visit ikhedut.gujarat.gov.in and complete Beneficiary Registration (iKhedut 2.0) using Aadhaar OTP.",
+        "Select an open scheme under Agriculture, Horticulture, or Animal Husbandry.",
+        "Upload documents, submit, and make sure to click the final CONFIRM button (unconfirmed forms are rejected).",
+        "Save/print the acknowledgement and wait for pre-approval before purchasing equipment."
+      ],
+      "hi": [
+        "ikhedut.gujarat.gov.in पर आधार OTP से लाभार्थी पंजीकरण करें।",
+        "कृषि, बागवानी या पशुपालन में सक्रिय योजना चुनें।",
+        "दस्तावेज अपलोड कर अंतिम CONFIRM बटन दबाएं और रसीद सहेजें।",
+        "मंजूरी मिलने के बाद ही उपकरण खरीदें।"
+      ],
+      "gu": [
+        "ikhedut.gujarat.gov.in પર આધાર OTP દ્વારા લાભાર્થી નોંધણી કરો.",
+        "ખેતીવાડી, બાગાયત અથવા પશુપાલન હેઠળ ચાલુ યોજના પસંદ કરો.",
+        "દસ્તાવેજો અપલોડ કરી અંતિમ CONFIRM બટન જરૂર દબાવો અને પહોંચ સાચવો.",
+        "પૂર્વ-મંજૂરી મળ્યા પછી જ સાધનની ખરીદી કરો."
+      ]
+    },
+    "keywords": [
+      "ikhedut", "gujarat", "tractor", "fencing", "pipeline", "horticulture", "dairy", "cattle shed", "7/12",
+      "गुजरात", "आई खेड़ूत", "ट्रैक्टर", "तार बाड़", "आઈ ખેડૂત", "ગુજરાત", "ટ્રેક્ટર", "તારની વાડ", "પાઇપલાઇન", "ઓજાર", "7/12", "8-A"
+    ],
+    "rules": [
+      {
+        "field": "state",
+        "operator": "eq",
+        "value": "Gujarat",
+        "label": {
+          "en": "Permanent resident farmer of Gujarat",
+          "hi": "गुजरात राज्य का निवासी किसान",
+          "gu": "ગુજરાત રાજ્યનો કાયમી રહેવાસી ખેડૂત"
+        }
+      },
+      {
+        "field": "owns_land",
+        "operator": "bool_true",
+        "label": {
+          "en": "Holds agricultural land in Gujarat (7/12 & 8-A)",
+          "hi": "गुजरात में खेती की जमीन (7/12 व 8-A)",
+          "gu": "ગુજરાતમાં ખેતીની જમીન (7/12 અને 8-A)"
+        }
+      }
+    ],
+    "source": {
+      "portal_name": "iKhedut Official Portal (Govt. of Gujarat)",
+      "portal_url": "https://ikhedut.gujarat.gov.in",
+      "helplines": [],
+      "support_note": "Contact your Village Computer Entrepreneur (VCE) or Gram Sevak for seasonal open application windows.",
+      "verified_date": "2026-12-29"
+    }
+  }
+]
