@@ -9,16 +9,31 @@ export function getSpeechLangCode(lang) {
   return LANGUAGES.find((l) => l.code === lang)?.speechCode || 'en-IN'
 }
 
+export function cleanTextForSpeech(text) {
+  if (!text) return ''
+  return text
+    .replace(/\*\*/g, '')
+    .replace(/https?:\/\/\S+/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
 export function speakBrowser(text, lang = 'hi', onEnd) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
     onEnd?.()
     return false
   }
+  const spoken = cleanTextForSpeech(text)
+  if (!spoken) {
+    onEnd?.()
+    return false
+  }
+
   window.speechSynthesis.cancel()
-  const utter = new SpeechSynthesisUtterance(text)
+  const utter = new SpeechSynthesisUtterance(spoken)
   const code = getSpeechLangCode(lang)
   utter.lang = code
-  utter.rate = 0.95
+  utter.rate = 0.94
 
   const voices = window.speechSynthesis.getVoices()
   const exact = voices.find((v) => v.lang.toLowerCase() === code.toLowerCase())
@@ -27,8 +42,15 @@ export function speakBrowser(text, lang = 'hi', onEnd) {
     utter.voice = exact || partial
   }
 
-  utter.onend = () => onEnd?.()
-  utter.onerror = () => onEnd?.()
+  let finished = false
+  const done = () => {
+    if (finished) return
+    finished = true
+    onEnd?.()
+  }
+
+  utter.onend = done
+  utter.onerror = done
   window.speechSynthesis.speak(utter)
   return true
 }
