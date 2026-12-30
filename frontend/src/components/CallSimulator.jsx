@@ -601,192 +601,232 @@ export default function CallSimulator({ language, onLanguageChange, health, onOp
 
   const voiceBadge =
     lastModes?.voice === 'LIVE_BHASHINI'
-      ? 'Voice: BHASHINI ULCA Live'
-      : 'Voice: Browser Web Speech API (Simulator)'
+      ? 'Voice: BHASHINI'
+      : 'Browser Web Speech API'
+
+  const topMatchedScheme = eligibility[0] || null
+  const formatProfileValue = (val) => {
+    if (typeof val === 'boolean') return val ? t.yes : t.no
+    return String(val)
+  }
+
+  const profileRows = [
+    ['age', profile.age],
+    ['state', profile.state],
+    ['land_hectares', profile.land_hectares],
+  ]
+  const extraProfileEntries = Object.entries(profile).filter(
+    ([k]) => !['age', 'state', 'land_hectares'].includes(k)
+  )
 
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-      {/* Left: Phone handset simulator */}
-      <section
-        className="lg:col-span-4 rounded-3xl border border-emerald-200 bg-white p-5 shadow-sm flex flex-col"
-        aria-label="Interactive phone handset"
-      >
-        <div className="rounded-2xl bg-gradient-to-br from-emerald-900 to-emerald-700 p-5 text-white shadow-inner">
-          <div className="flex items-center justify-between text-xs text-emerald-100">
-            <span className="inline-flex items-center gap-1.5 font-medium">
-              <span
-                className={`h-2 w-2 rounded-full ${inCall ? 'bg-emerald-300 animate-pulse' : 'bg-white/50'}`}
-              />
-              {inCall ? t.calling : t.idle}
-            </span>
-            <span className="font-mono text-sm">{formatDuration(duration)}</span>
-          </div>
+    <div className="space-y-5">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        {/* Left: Dark forest-green handset card */}
+        <section
+          className="lg:col-span-4 rounded-[24px] bg-[#0B3D2E] p-5 text-white flex flex-col justify-between"
+          aria-label="Interactive phone handset"
+        >
+          <div>
+            {/* Status + Timer */}
+            <div className="flex items-center justify-between text-xs text-white/80">
+              <span className="inline-flex items-center gap-1.5 font-semibold">
+                <span
+                  className={`h-2 w-2 rounded-full ${inCall ? 'bg-[#FFC857] animate-pulse' : 'bg-white/40'}`}
+                  aria-hidden="true"
+                />
+                {inCall ? t.calling : t.idle}
+              </span>
+              <span className="font-mono text-sm font-semibold text-white">{formatDuration(duration)}</span>
+            </div>
 
-          <div className="my-5 flex flex-col items-center text-center">
-            <div
-              className={`flex h-16 w-16 items-center justify-center rounded-full bg-white/15 border border-white/25 transition ${
-                inCall && voiceState !== 'idle' ? 'voice-pulse bg-white/25' : ''
-              }`}
-            >
-              {listening ? (
-                <Mic className="h-7 w-7 text-emerald-100" aria-hidden="true" />
-              ) : speaking ? (
-                <Volume2 className="h-7 w-7 text-white" aria-hidden="true" />
-              ) : loading ? (
-                <Loader2 className="h-7 w-7 text-white animate-spin" aria-hidden="true" />
+            {/* Golden voice avatar + state OR Start Call button */}
+            <div className="my-5 flex flex-col items-center text-center">
+              {!inCall ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleStartCall}
+                    disabled={loading}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FFC857] px-6 py-3.5 text-base font-extrabold text-[#064E3B] hover:brightness-95 transition disabled:opacity-60"
+                  >
+                    {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Phone className="h-5 w-5" />}
+                    {t.startCall}
+                  </button>
+                  <p className="mt-3 text-sm font-bold text-white">{t.assistantName}</p>
+                  <p className="mt-0.5 text-[11px] text-white/70">{t.simulatorTag}</p>
+                  <p className="mt-2 rounded-full bg-white/10 px-3 py-0.5 text-[11px] font-medium text-white/85">
+                    {voiceBadge}
+                  </p>
+                </>
               ) : (
-                <Phone className="h-7 w-7 text-white" aria-hidden="true" />
+                <>
+                  <div
+                    className={`flex h-16 w-16 items-center justify-center rounded-full bg-[#FFC857] text-[#064E3B] transition ${
+                      voiceState !== 'idle' ? 'voice-pulse' : ''
+                    }`}
+                  >
+                    {listening ? (
+                      <Mic className="h-7 w-7" aria-hidden="true" />
+                    ) : speaking ? (
+                      <Volume2 className="h-7 w-7" aria-hidden="true" />
+                    ) : loading ? (
+                      <Loader2 className="h-7 w-7 animate-spin" aria-hidden="true" />
+                    ) : (
+                      <Phone className="h-7 w-7" aria-hidden="true" />
+                    )}
+                  </div>
+                  <p className="mt-3 text-base font-bold text-white">
+                    {voiceState === 'speaking'
+                      ? t.speaking
+                      : voiceState === 'listening'
+                      ? t.listening
+                      : voiceState === 'thinking'
+                      ? t.thinking
+                      : t.assistantName}
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-white/70">{t.simulatorTag}</p>
+
+                  {/* Active controls: Mic + Speaker */}
+                  <div className="mt-3.5 flex items-center justify-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={toggleMic}
+                      disabled={loading}
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-full transition disabled:opacity-50 ${
+                        listening
+                          ? 'bg-[#FFC857] text-[#064E3B]'
+                          : 'bg-white/15 text-white hover:bg-white/25'
+                      }`}
+                      aria-label={listening ? t.listening : t.speak}
+                      title={listening ? t.listening : t.speak}
+                    >
+                      {listening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (autoSpeak) {
+                          stopAudioOnly()
+                          if (voiceStateRef.current === 'speaking') {
+                            scheduleAutoListen(language)
+                          }
+                        }
+                        setAutoSpeak(!autoSpeak)
+                      }}
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-full transition ${
+                        autoSpeak ? 'bg-white/20 text-white hover:bg-white/30' : 'bg-white/10 text-white/55 hover:bg-white/20'
+                      }`}
+                      aria-label={t.voiceAutoPlay}
+                      title={t.voiceAutoPlay}
+                    >
+                      {autoSpeak ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+                    </button>
+                  </div>
+                </>
               )}
             </div>
-            <p className="mt-3 text-base font-bold tracking-tight">GramAI Toll-Free Assistant</p>
-            <p className="text-xs text-emerald-100">SIMULATOR · Ordinary Phone Call Flow</p>
 
-            <div className="mt-2.5 min-h-[28px] flex items-center justify-center">
-              {inCall && voiceState !== 'idle' ? (
-                <VoiceStateIndicator state={voiceState} t={t} />
-              ) : (
-                <span className="rounded-full bg-white/15 px-3 py-0.5 text-[11px] font-medium">
-                  {voiceBadge}
-                </span>
-              )}
+            {/* Keypad hint */}
+            <p className="mb-2 text-center text-[11px] font-medium text-white/75">
+              {t.keypadHint}
+            </p>
+
+            {/* 3x4 DTMF Keypad */}
+            <div className="grid grid-cols-3 gap-2">
+              {KEYPAD.map(([digit, sub]) => {
+                const isActiveLangDigit =
+                  inCall &&
+                  ((digit === '1' && language === 'hi') ||
+                    (digit === '2' && language === 'gu') ||
+                    (digit === '3' && language === 'en'))
+                const isDisabled = !inCall || !['0', '1', '2', '3'].includes(digit)
+                return (
+                  <button
+                    key={digit}
+                    type="button"
+                    disabled={isDisabled}
+                    onClick={() => handleKeypad(digit)}
+                    className={`flex flex-col items-center justify-center rounded-xl py-2.5 transition ${
+                      isActiveLangDigit
+                        ? 'bg-[#FFC857] text-[#064E3B] font-extrabold'
+                        : 'bg-white/10 text-white hover:bg-white/20 disabled:opacity-45 disabled:hover:bg-white/10'
+                    }`}
+                  >
+                    <span className="text-base font-bold leading-none">{digit}</span>
+                    {sub && (
+                      <span
+                        className={`mt-0.5 text-[10px] font-semibold ${
+                          isActiveLangDigit ? 'text-[#064E3B]/80' : 'text-white/60'
+                        }`}
+                      >
+                        {sub}
+                      </span>
+                    )}
+                  </button>
+                )
+              })}
             </div>
           </div>
 
-          <div className="flex items-center justify-center gap-3">
-            {!inCall ? (
+          <div className="mt-4 space-y-3">
+            {/* Red End Call button during active call */}
+            {inCall && (
               <button
                 type="button"
-                onClick={handleStartCall}
-                disabled={loading}
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-bold text-emerald-900 shadow hover:bg-emerald-50 transition disabled:opacity-60"
+                onClick={handleEndCall}
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#DC2626] px-5 py-2.5 text-sm font-bold text-white hover:bg-red-700 transition"
               >
-                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Phone className="h-4 w-4" />}
-                {t.startCall}
+                <PhoneOff className="h-4 w-4" />
+                {t.endCall}
               </button>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  onClick={toggleMic}
-                  disabled={loading}
-                  className={`inline-flex h-11 w-11 items-center justify-center rounded-full transition disabled:opacity-50 ${
-                    listening
-                      ? 'bg-white text-emerald-800 ring-4 ring-emerald-300/60'
-                      : 'bg-white/20 text-white hover:bg-white/30'
-                  }`}
-                  aria-label={listening ? t.listening : t.speak}
-                  title={listening ? t.listening : t.speak}
-                >
-                  {listening ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (autoSpeak) {
-                      stopAudioOnly()
-                      if (voiceStateRef.current === 'speaking') {
-                        scheduleAutoListen(language)
-                      }
-                    }
-                    setAutoSpeak(!autoSpeak)
-                  }}
-                  className={`inline-flex h-11 w-11 items-center justify-center rounded-full transition ${
-                    autoSpeak ? 'bg-white/25 text-white hover:bg-white/35' : 'bg-white/10 text-white/60 hover:bg-white/20'
-                  }`}
-                  aria-label={t.voiceAutoPlay}
-                  title={t.voiceAutoPlay}
-                >
-                  {autoSpeak ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
-                </button>
-                <button
-                  type="button"
-                  onClick={handleEndCall}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-red-600 px-4 py-2.5 text-xs font-bold text-white shadow hover:bg-red-700 transition"
-                >
-                  <PhoneOff className="h-4 w-4" />
-                  {t.endCall}
-                </button>
-              </>
             )}
-          </div>
-        </div>
 
-        {/* Hands-free auto-listen toggle */}
-        <label className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-emerald-100 bg-emerald-50/50 px-3 py-2 text-xs cursor-pointer">
-          <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-900">
-            <Radio className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
-            <span>{t.handsFree}</span>
-          </span>
-          <input
-            type="checkbox"
-            checked={autoListen}
-            onChange={(e) => {
-              const checked = e.target.checked
-              setAutoListen(checked)
-              if (!checked) {
-                if (echoCooldownRef.current) {
-                  clearTimeout(echoCooldownRef.current)
-                  echoCooldownRef.current = null
-                }
-              }
-            }}
-            className="h-4 w-4 accent-emerald-700 rounded"
-          />
-        </label>
-        <p className="mt-1 px-1 text-[11px] text-slate-500">{t.handsFreeHint}</p>
-
-        {/* DTMF Keypad */}
-        <div className="mt-4">
-          <div className="flex items-center justify-between mb-2">
-            <h3 className="text-xs font-bold uppercase tracking-wide text-emerald-900">{t.keypadTitle}</h3>
-            <span className="text-[11px] text-slate-500">{t.keypadHint}</span>
+            {/* Auto-listen checkbox */}
+            <label className="flex items-center justify-center gap-2.5 pt-1 text-xs font-medium text-white/90 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={autoListen}
+                onChange={(e) => {
+                  const checked = e.target.checked
+                  setAutoListen(checked)
+                  if (!checked) {
+                    if (echoCooldownRef.current) {
+                      clearTimeout(echoCooldownRef.current)
+                      echoCooldownRef.current = null
+                    }
+                  }
+                }}
+                className="h-4 w-4 accent-[#FFC857] rounded"
+              />
+              <span>{t.handsFree}</span>
+            </label>
           </div>
-          <div className="grid grid-cols-3 gap-2">
-            {KEYPAD.map(([digit, sub]) => (
-              <button
-                key={digit}
-                type="button"
-                disabled={!inCall || !['0', '1', '2', '3'].includes(digit)}
-                onClick={() => handleKeypad(digit)}
-                className="flex flex-col items-center justify-center rounded-xl border border-emerald-100 bg-emerald-50/50 py-2 text-emerald-950 transition hover:bg-emerald-100 disabled:opacity-45 disabled:hover:bg-emerald-50/50"
-              >
-                <span className="text-base font-bold leading-none">{digit}</span>
-                <span className="mt-0.5 text-[10px] font-medium text-emerald-700">{sub || '—'}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Right: Live transcript, inputs & extracted profile */}
-      <section className="lg:col-span-8 flex flex-col gap-4">
-        <div className="rounded-3xl border border-emerald-200 bg-white shadow-sm flex flex-col h-[520px]">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 px-5 py-3">
+        {/* Right: White Live Conversation Card */}
+        <section className="lg:col-span-8 rounded-[24px] border border-black/8 bg-white flex flex-col min-h-[470px] lg:h-[520px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/6 px-5 py-3.5">
             <div className="flex items-center gap-2.5">
-              <Sparkles className="h-4 w-4 text-emerald-700" aria-hidden="true" />
-              <h2 className="text-sm font-bold text-emerald-950">Live Voice Conversation</h2>
+              <h2 className="text-sm font-extrabold text-[#111827]">{t.liveConversation}</h2>
               {inCall && <VoiceStateIndicator state={voiceState} t={t} compact />}
             </div>
-            <div className="flex items-center gap-2 text-[11px]">
-              <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 font-semibold text-emerald-800">
-                {lastModes?.ai === 'LIVE_GEMINI' ? 'AI: Gemini Live' : 'AI: Local RAG Fallback'}
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span className="rounded-full bg-[#F4F3EB] px-2.5 py-0.5 font-semibold text-[#064E3B]">
+                {lastModes?.ai === 'LIVE_GEMINI' ? 'Gemini AI' : 'Local RAG Fallback'}
               </span>
-              <span className="rounded-full bg-slate-50 border border-slate-200 px-2.5 py-0.5 font-medium text-slate-700">
-                {lastModes?.telephony === 'LIVE_EXOTEL' ? 'Exotel Live' : 'Channel: Web Simulator'}
+              <span className="rounded-full bg-[#F4F3EB] px-2.5 py-0.5 font-medium text-[#4B5563]">
+                {lastModes?.telephony === 'LIVE_EXOTEL' ? 'Exotel Live' : 'Web Simulator'}
               </span>
             </div>
           </div>
 
           <div ref={scrollRef} className="thin-scroll flex-1 overflow-y-auto p-5 space-y-4" aria-live="polite">
             {!inCall && messages.length === 0 && (
-              <div className="flex h-full flex-col items-center justify-center text-center px-6">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700 mb-3">
-                  <Phone className="h-7 w-7" />
-                </div>
-                <p className="text-base font-bold text-emerald-950">Simulate an Ordinary Farmer Phone Call</p>
-                <p className="mt-1.5 max-w-md text-sm text-slate-600">
-                  Press <strong>{t.startCall}</strong> to launch a multilingual call session in Hindi, Gujarati, or
-                  English. Ask using your microphone or text — every answer is grounded in verified government records.
+              <div className="flex h-full flex-col items-center justify-center text-center px-4 py-10">
+                <p className="text-lg font-extrabold text-[#111827]">{t.emptyCallTitle}</p>
+                <p className="mt-2 max-w-md text-sm text-[#4B5563] leading-relaxed">
+                  {t.emptyCallSubtitle}
                 </p>
               </div>
             )}
@@ -797,22 +837,22 @@ export default function CallSimulator({ language, onLanguageChange, health, onOp
                 className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 <div
-                  className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm ${
+                  className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                     msg.role === 'user'
-                      ? 'bg-emerald-700 text-white rounded-br-sm'
-                      : 'bg-emerald-50/70 text-slate-900 border border-emerald-100 rounded-bl-sm'
+                      ? 'bg-[#0D7055] text-white rounded-br-sm font-medium'
+                      : 'bg-[#F4F3EB] text-[#111827] rounded-bl-sm'
                   }`}
                 >
                   <p className="whitespace-pre-line">{msg.text.replace(/\*\*/g, '')}</p>
                   {msg.role === 'assistant' && msg.sources?.length > 0 && (
-                    <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-emerald-200/70 pt-2">
+                    <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-black/8 pt-2">
                       {msg.sources.map((src, i) => (
                         <a
                           key={i}
                           href={src.portal_url}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800 border border-emerald-200 hover:bg-emerald-100"
+                          className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#064E3B] border border-black/10 hover:bg-[#064E3B]/5"
                         >
                           {src.portal_name.split('(')[0].trim()}
                           <ExternalLink className="h-3 w-3" />
@@ -824,11 +864,11 @@ export default function CallSimulator({ language, onLanguageChange, health, onOp
               </div>
             ))}
 
-            {/* Live caller utterance preview while speaking (allows natural pauses) */}
+            {/* Live caller utterance preview while speaking */}
             {listening && (
               <div className="flex justify-end">
-                <div className="max-w-[85%] rounded-2xl rounded-br-sm border border-dashed border-emerald-400 bg-emerald-50 px-4 py-2.5 text-sm text-emerald-950">
-                  <div className="flex items-center gap-2 text-[11px] font-semibold text-emerald-700 mb-0.5">
+                <div className="max-w-[85%] rounded-2xl rounded-br-sm border border-dashed border-[#0D7055] bg-[#0D7055]/8 px-4 py-2.5 text-sm text-[#064E3B]">
+                  <div className="flex items-center gap-2 text-[11px] font-bold text-[#0D7055] mb-0.5">
                     <Mic className="h-3 w-3 animate-pulse" />
                     {t.listening}
                   </div>
@@ -845,23 +885,22 @@ export default function CallSimulator({ language, onLanguageChange, health, onOp
           </div>
 
           {error && (
-            <div className="mx-5 mb-2 flex items-center gap-2 rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-800">
+            <div className="mx-5 mb-2 flex items-center gap-2 rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs text-[#DC2626]">
               <AlertCircle className="h-4 w-4 shrink-0" />
               {error}
             </div>
           )}
 
-          {/* Quick prompts */}
+          {/* Suggested question chips */}
           {inCall && quickOptions.length > 0 && (
-            <div className="border-t border-emerald-100 px-5 pt-2.5 pb-1 flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] font-semibold text-emerald-900 mr-1">{t.quickPrompts}</span>
+            <div className="border-t border-black/6 px-5 pt-2.5 pb-1 flex flex-wrap items-center gap-1.5">
               {quickOptions.slice(0, 4).map((q, i) => (
                 <button
                   key={i}
                   type="button"
                   disabled={loading}
                   onClick={() => sendTurn(q)}
-                  className="rounded-full border border-emerald-200 bg-white px-2.5 py-1 text-[11px] font-medium text-emerald-800 hover:bg-emerald-50 transition"
+                  className="rounded-full bg-[#F4F3EB] px-3 py-1 text-xs font-medium text-[#064E3B] hover:bg-[#064E3B]/10 transition"
                 >
                   {q}
                 </button>
@@ -869,108 +908,135 @@ export default function CallSimulator({ language, onLanguageChange, health, onOp
             </div>
           )}
 
-          {/* Composer */}
+          {/* Composer: pill input + golden Speak + dark-green Send */}
           <form
             onSubmit={(e) => {
               e.preventDefault()
               sendTurn(input)
             }}
-            className="flex items-center gap-2 border-t border-emerald-100 p-3"
+            className="flex items-center gap-2 border-t border-black/6 p-3.5"
           >
-            <button
-              type="button"
-              disabled={!inCall || loading}
-              onClick={toggleMic}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs font-bold transition disabled:opacity-40 ${
-                listening
-                  ? 'bg-emerald-700 text-white ring-2 ring-emerald-300'
-                  : 'bg-emerald-100 text-emerald-900 hover:bg-emerald-200'
-              }`}
-            >
-              {listening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
-              <span className="hidden sm:inline">{listening ? t.listening : t.speak}</span>
-            </button>
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               disabled={!inCall || loading}
-              placeholder={inCall ? t.askPlaceholder : 'Start the call first to ask a question...'}
-              className="flex-1 rounded-xl border border-emerald-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none disabled:bg-slate-50"
+              placeholder={inCall ? t.askPlaceholder : t.askPlaceholderIdle}
+              className="flex-1 min-w-0 rounded-full border border-black/15 bg-white px-4 py-2.5 text-sm text-[#111827] placeholder:text-gray-400 focus:border-[#0D7055] focus:outline-none disabled:bg-[#F4F3EB]/60"
             />
+            <button
+              type="button"
+              disabled={!inCall || loading}
+              onClick={toggleMic}
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2.5 text-xs sm:text-sm font-bold transition disabled:opacity-45 ${
+                listening
+                  ? 'bg-[#DC2626] text-white'
+                  : 'bg-[#FFC857] text-[#064E3B] hover:brightness-95'
+              }`}
+            >
+              {listening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+              <span>{listening ? t.listening : t.speak}</span>
+            </button>
             <button
               type="submit"
               disabled={!inCall || loading || !input.trim()}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-800 transition disabled:opacity-40"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#064E3B] px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#0D7055] transition disabled:opacity-40"
             >
               <Send className="h-4 w-4" />
               <span className="hidden sm:inline">{t.send}</span>
             </button>
           </form>
+        </section>
+      </div>
+
+      {/* Three real-data summary cards: Caller profile | Matched schemes | Documents checklist (no fake SMS) */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {/* Caller profile */}
+        <div className="rounded-2xl border border-black/8 bg-white p-5">
+          <h3 className="text-sm font-extrabold text-[#111827] mb-3">{t.detectedProfile}</h3>
+          <div className="divide-y divide-black/6 text-xs">
+            {profileRows.map(([key, val]) => (
+              <div key={key} className="flex items-center justify-between py-2">
+                <span className="text-[#4B5563]">{t.profileLabels[key] || key}</span>
+                <span className={val !== undefined && val !== null && val !== '' ? 'font-bold text-[#111827]' : 'text-gray-400'}>
+                  {val !== undefined && val !== null && val !== '' ? formatProfileValue(val) : t.notAskedYet}
+                </span>
+              </div>
+            ))}
+            {extraProfileEntries.slice(0, 3).map(([k, v]) => (
+              <div key={k} className="flex items-center justify-between py-2">
+                <span className="text-[#4B5563]">{t.profileLabels[k] || k.replace(/_/g, ' ')}</span>
+                <span className="font-bold text-[#111827]">{formatProfileValue(v)}</span>
+              </div>
+            ))}
+          </div>
+          {Object.keys(profile).length === 0 && (
+            <p className="mt-2 text-[11px] text-[#6B7280]">{t.noProfileYet}</p>
+          )}
         </div>
 
-        {/* Caller profile + matched eligibility strip */}
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-4">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-emerald-900 mb-2">
-              <UserCheck className="h-4 w-4 text-emerald-700" />
-              {t.detectedProfile}
-            </div>
-            {Object.keys(profile).length === 0 ? (
-              <p className="text-xs text-slate-600">{t.noProfileYet}</p>
-            ) : (
-              <div className="flex flex-wrap gap-1.5">
-                {Object.entries(profile).map(([k, v]) => (
-                  <span
-                    key={k}
-                    className="rounded-lg bg-white border border-emerald-200 px-2.5 py-1 text-xs font-medium text-emerald-900"
-                  >
-                    <span className="text-slate-500">{k.replace(/_/g, ' ')}:</span> {String(v)}
+        {/* Matched schemes */}
+        <div className="rounded-2xl border border-black/8 bg-white p-5">
+          <h3 className="text-sm font-extrabold text-[#111827] mb-3">{t.matchedSources}</h3>
+          {eligibility.length === 0 ? (
+            <p className="text-xs text-[#6B7280] leading-relaxed">{t.noMatchedYet}</p>
+          ) : (
+            <div className="divide-y divide-black/6">
+              {eligibility.slice(0, 4).map((er) => (
+                <button
+                  key={er.scheme_id}
+                  type="button"
+                  onClick={() => onOpenScheme(er.scheme_id)}
+                  className="flex w-full items-center justify-between gap-2 py-2.5 text-left text-xs hover:text-[#0D7055] transition"
+                >
+                  <span className="font-bold text-[#064E3B] underline-offset-2 hover:underline truncate">
+                    {er.short_name}
                   </span>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <div className="rounded-2xl border border-emerald-100 bg-white p-4">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-emerald-900 mb-2">
-              <CheckCircle2 className="h-4 w-4 text-emerald-700" />
-              {t.matchedSources}
-            </div>
-            {eligibility.length === 0 && sources.length === 0 ? (
-              <p className="text-xs text-slate-600">
-                Retrieved schemes, rule-based eligibility statuses, and official `.gov.in` links appear here.
-              </p>
-            ) : (
-              <div className="space-y-1.5">
-                {eligibility.slice(0, 3).map((er) => (
-                  <button
-                    key={er.scheme_id}
-                    type="button"
-                    onClick={() => onOpenScheme(er.scheme_id)}
-                    className="flex w-full items-center justify-between rounded-xl border border-emerald-100 bg-emerald-50/40 px-3 py-1.5 text-left text-xs hover:bg-emerald-50 transition"
+                  <span
+                    className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                      er.status === 'eligible' || er.status === 'likely_eligible'
+                        ? 'bg-[#064E3B]/10 text-[#064E3B]'
+                        : er.status === 'not_eligible'
+                        ? 'bg-red-50 text-[#DC2626]'
+                        : 'bg-[#FFC857]/30 text-[#064E3B]'
+                    }`}
                   >
-                    <span className="font-semibold text-emerald-950">{er.short_name}</span>
-                    <span
-                      className={`rounded-full px-2 py-0.5 font-semibold ${
-                        er.status === 'eligible'
-                          ? 'bg-emerald-100 text-emerald-800'
-                          : er.status === 'likely_eligible'
-                          ? 'bg-amber-100 text-amber-800'
-                          : er.status === 'not_eligible'
-                          ? 'bg-red-100 text-red-700'
-                          : 'bg-slate-100 text-slate-700'
-                      }`}
-                    >
-                      {t.statusLabels[er.status] || er.status}
-                    </span>
-                  </button>
-                ))}
+                    {t.statusLabels[er.status] || er.status}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Honest Documents Checklist (replaces fake SMS section) */}
+        <div className="rounded-2xl border border-black/8 bg-white p-5 flex flex-col justify-between">
+          <div>
+            <h3 className="text-sm font-extrabold text-[#111827] mb-3">{t.docsChecklistTitle}</h3>
+            {topMatchedScheme && topMatchedScheme.documents?.length > 0 ? (
+              <div className="rounded-xl bg-[#F4F3EB] p-3.5 text-xs space-y-1.5">
+                <p className="font-bold text-[#064E3B]">{topMatchedScheme.short_name}</p>
+                <ul className="space-y-1 text-[#374151] list-disc pl-4">
+                  {topMatchedScheme.documents.slice(0, 4).map((doc, i) => (
+                    <li key={i}>{doc}</li>
+                  ))}
+                </ul>
               </div>
+            ) : (
+              <p className="text-xs text-[#6B7280] leading-relaxed">{t.docsChecklistEmpty}</p>
             )}
           </div>
+          {topMatchedScheme && (
+            <button
+              type="button"
+              onClick={() => onOpenScheme(topMatchedScheme.scheme_id)}
+              className="mt-3 w-full rounded-full bg-[#064E3B] px-4 py-2 text-xs font-bold text-white hover:bg-[#0D7055] transition"
+            >
+              {t.viewDetails}
+            </button>
+          )}
         </div>
-      </section>
+      </div>
     </div>
   )
 }

@@ -1,187 +1,178 @@
 import { useState } from 'react'
-import { Radio, Cpu, Mic, PhoneOutgoing, AlertTriangle, CheckCircle2, Copy } from 'lucide-react'
-import { api } from '../lib/api'
+import { ChevronDown, ChevronRight, ShieldCheck } from 'lucide-react'
+import { UI_TEXT } from '../lib/i18n'
 
-export default function IntegrationStatus({ health, language }) {
-  const [phone, setPhone] = useState('+91')
-  const [callResult, setCallResult] = useState(null)
-  const [calling, setCalling] = useState(false)
-  const [copied, setCopied] = useState('')
+function StatusDot({ state }) {
+  const color =
+    state === 'configured'
+      ? 'bg-[#0D7055]'
+      : state === 'fallback'
+      ? 'bg-[#FFC857]'
+      : 'bg-[#DC2626]'
+  return <span className={`h-2 w-2 rounded-full ${color}`} aria-hidden="true" />
+}
+
+export default function IntegrationStatus({ health, language, backendError }) {
+  const t = UI_TEXT[language] || UI_TEXT.en
+  const s = t.statusPage
+  const [devOpen, setDevOpen] = useState(false)
 
   const gemini = health?.integrations?.gemini
-  const voice = health?.integrations?.bhashini_voice
+  const sarvam = health?.integrations?.sarvam_voice
   const exotel = health?.integrations?.exotel_telephony
+
+  const geminiConfigured = Boolean(gemini?.configured)
+  const sarvamConfigured = Boolean(sarvam?.configured)
+  const exotelConfigured = Boolean(exotel?.configured)
 
   const cards = [
     {
-      title: 'Gemini AI Reasoning',
-      icon: Cpu,
-      live: gemini?.mode === 'LIVE_GEMINI',
-      modeLabel: gemini?.mode || 'UNKNOWN',
-      desc:
-        gemini?.mode === 'LIVE_GEMINI'
-          ? `Connected to live Gemini model (${gemini?.model}), strictly grounded in retrieved official scheme JSON.`
-          : 'GEMINI_API_KEY not set. Running clearly labelled LOCAL_RAG_FALLBACK using deterministic grounded synthesis.',
-      envVars: ['GEMINI_API_KEY', 'GEMINI_MODEL'],
+      title: s.geminiTitle,
+      state: !health ? 'unavailable' : geminiConfigured ? 'configured' : 'fallback',
+      label: !health
+        ? s.unavailableState
+        : geminiConfigured
+        ? s.activeState
+        : s.fallbackState,
+      desc: !health
+        ? s.endpointMissing
+        : geminiConfigured
+        ? s.geminiConfiguredDesc
+        : s.geminiFallbackDesc,
+      meta: gemini?.model ? `Model: ${gemini.model}` : null,
     },
     {
-      title: 'BHASHINI ULCA Voice',
-      icon: Mic,
-      live: voice?.mode === 'LIVE_BHASHINI',
-      modeLabel: voice?.mode || 'UNKNOWN',
-      desc:
-        voice?.mode === 'LIVE_BHASHINI'
-          ? 'Live two-step ULCA getModelsPipeline + Dhruva inference pipeline enabled for Hindi, Gujarati, and English.'
-          : 'BHASHINI keys not set. Simulator uses Browser Web Speech API / text input — zero fabricated server audio.',
-      envVars: ['BHASHINI_USER_ID', 'BHASHINI_ULCA_API_KEY', 'BHASHINI_INFERENCE_API_KEY'],
+      title: s.sarvamTitle,
+      state: !health ? 'unavailable' : sarvamConfigured ? 'configured' : 'unavailable',
+      label: !health
+        ? s.unavailableState
+        : sarvamConfigured
+        ? s.activeState
+        : s.unavailableState,
+      desc: !health
+        ? s.endpointMissing
+        : sarvamConfigured
+        ? s.sarvamConfiguredDesc
+        : s.sarvamUnavailableDesc,
+      meta: sarvamConfigured
+        ? `${sarvam?.stt_model || ''} / ${sarvam?.tts_model || ''}`.trim()
+        : null,
+      footnote: s.browserVoiceNote,
     },
     {
-      title: 'Exotel Telephony',
-      icon: Radio,
-      live: exotel?.mode === 'LIVE_EXOTEL',
-      modeLabel: exotel?.mode || 'UNKNOWN',
-      desc:
-        exotel?.mode === 'LIVE_EXOTEL'
-          ? `Live Exotel account connected (ExoPhone: ${exotel?.exophone}). Webhook endpoints ready for real PSTN calls.`
-          : 'Exotel credentials not set. Running in SIMULATOR mode; real outbound calls are safely blocked (HTTP 503).',
-      envVars: ['EXOTEL_API_KEY', 'EXOTEL_API_TOKEN', 'EXOTEL_ACCOUNT_SID', 'EXOTEL_EXOPHONE', 'PUBLIC_WEBHOOK_BASE_URL'],
+      title: s.exotelTitle,
+      state: !health ? 'unavailable' : exotelConfigured ? 'configured' : 'fallback',
+      label: !health
+        ? s.unavailableState
+        : exotelConfigured
+        ? s.activeState
+        : s.fallbackState,
+      desc: !health
+        ? s.endpointMissing
+        : exotelConfigured
+        ? s.exotelConfiguredDesc
+        : s.exotelSimDesc,
+      meta: exotel?.exophone ? `${s.exophoneLabel}: ${exotel.exophone}` : null,
     },
   ]
 
-  const copyText = (val, key) => {
-    navigator.clipboard?.writeText(val)
-    setCopied(key)
-    setTimeout(() => setCopied(''), 1500)
-  }
-
-  const handleOutbound = async (e) => {
-    e.preventDefault()
-    setCalling(true)
-    setCallResult(null)
-    try {
-      const res = await api.triggerExotelOutbound(phone, language)
-      setCallResult({ ok: true, data: res })
-    } catch (err) {
-      setCallResult({ ok: false, message: err.message })
-    } finally {
-      setCalling(false)
-    }
-  }
+  const techRows = [
+    { label: 'Schemes loaded', value: health?.schemes_loaded ?? '—' },
+    {
+      label: 'Supported languages',
+      value: health?.supported_languages?.join(', ') || 'hi, gu, en',
+    },
+    {
+      label: 'Telephony sample rates',
+      value: sarvam?.telephony_ready_rates?.map((r) => `${r} Hz`).join(' / ') || '8000 Hz / 16000 Hz',
+    },
+    { label: 'Web simulator voice', value: 'Browser Web Speech API (client-side)' },
+    { label: 'Health endpoint', value: 'GET /api/health' },
+  ]
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        {cards.map((c) => {
-          const Icon = c.icon
-          return (
-            <div key={c.title} className="rounded-2xl border border-emerald-200 bg-white p-5 shadow-sm flex flex-col justify-between gap-4">
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold border ${
-                      c.live
-                        ? 'bg-emerald-100 text-emerald-900 border-emerald-200'
-                        : 'bg-amber-50 text-amber-900 border-amber-200'
-                    }`}
-                  >
-                    {c.modeLabel}
-                  </span>
-                </div>
-                <h3 className="mt-3 text-base font-bold text-emerald-950">{c.title}</h3>
-                <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">{c.desc}</p>
-              </div>
-              <div className="flex flex-wrap gap-1">
-                {c.envVars.map((v) => (
-                  <code key={v} className="rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-900">
-                    {v}
-                  </code>
-                ))}
-              </div>
-            </div>
-          )
-        })}
+      <div>
+        <h1 className="text-2xl sm:text-[32px] font-extrabold tracking-tight text-[#111827]">
+          {s.title}
+        </h1>
+        <p className="mt-1 text-sm sm:text-base text-[#4B5563]">{s.subtitle}</p>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        {/* Exotel webhook paths */}
-        <div className="rounded-3xl border border-emerald-200 bg-white p-6 shadow-sm space-y-3">
-          <h3 className="text-base font-bold text-emerald-950">Exotel Flow Builder Webhook Endpoints</h3>
-          <p className="text-xs text-slate-600">
-            Expose FastAPI over HTTPS (e.g. via ngrok during the hackathon) and paste these paths into your Exotel
-            Passthru / Gather applets:
-          </p>
-          {[
-            { key: 'passthru', label: 'Passthru Applet URL', val: exotel?.webhooks?.passthru_url || '<PUBLIC_WEBHOOK_BASE_URL>/api/exotel/passthru' },
-            { key: 'gather', label: 'DTMF / Speech Gather URL', val: exotel?.webhooks?.gather_url || '<PUBLIC_WEBHOOK_BASE_URL>/api/exotel/gather' },
-          ].map((item) => (
-            <div key={item.key} className="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3">
-              <p className="text-[11px] font-semibold text-emerald-900">{item.label}</p>
-              <div className="mt-1 flex items-center justify-between gap-2">
-                <code className="truncate text-xs text-slate-800">{item.val}</code>
-                <button
-                  type="button"
-                  onClick={() => copyText(item.val, item.key)}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white px-2 py-1 text-[11px] font-semibold text-emerald-800 border border-emerald-200 hover:bg-emerald-50"
-                >
-                  <Copy className="h-3 w-3" />
-                  {copied === item.key ? 'Copied' : 'Copy'}
-                </button>
+      {backendError && (
+        <div className="rounded-2xl border border-[#FFC857] bg-white px-5 py-3.5 text-sm font-medium text-[#064E3B]">
+          {s.backendUnreachable}
+        </div>
+      )}
+
+      {/* Three integration cards: Gemini AI | Sarvam AI Voice | Exotel Telephony */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {cards.map((c) => (
+          <div
+            key={c.title}
+            className="rounded-2xl border border-black/8 bg-white p-6 flex flex-col justify-between gap-3"
+          >
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#064E3B]">
+                <StatusDot state={c.state} />
+                <span>{c.label}</span>
               </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Real outbound call trigger */}
-        <div className="rounded-3xl border border-emerald-200 bg-white p-6 shadow-sm space-y-4">
-          <div className="flex items-center gap-2">
-            <PhoneOutgoing className="h-5 w-5 text-emerald-700" />
-            <h3 className="text-base font-bold text-emerald-950">Trigger Real Exotel Outbound Call</h3>
-          </div>
-          <p className="text-xs text-slate-600">
-            Calls the real Exotel REST API when configured. If credentials are missing, the server returns HTTP 503 so
-            no call is ever faked.
-          </p>
-          <form onSubmit={handleOutbound} className="flex flex-col gap-2 sm:flex-row">
-            <input
-              type="tel"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              placeholder="+919876543210"
-              className="flex-1 rounded-xl border border-emerald-200 px-3.5 py-2 text-sm"
-            />
-            <button
-              type="submit"
-              disabled={calling}
-              className="rounded-xl bg-emerald-700 px-5 py-2 text-sm font-bold text-white hover:bg-emerald-800 transition disabled:opacity-50"
-            >
-              {calling ? 'Calling...' : 'Place Call'}
-            </button>
-          </form>
-
-          {callResult && (
-            <div
-              className={`rounded-xl border p-3 text-xs flex items-start gap-2 ${
-                callResult.ok
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-                  : 'bg-amber-50 border-amber-200 text-amber-950'
-              }`}
-            >
-              {callResult.ok ? (
-                <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-emerald-700" />
-              ) : (
-                <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-amber-600" />
+              <h2 className="mt-2.5 text-lg font-extrabold text-[#111827]">{c.title}</h2>
+              <p className="mt-1.5 text-sm text-[#4B5563] leading-relaxed">{c.desc}</p>
+              {c.footnote && (
+                <p className="mt-2.5 rounded-xl bg-[#F4F3EB] px-3 py-2 text-xs text-[#374151] leading-relaxed">
+                  {c.footnote}
+                </p>
               )}
-              <span>
-                {callResult.ok
-                  ? `Live Exotel call initiated (CallSid: ${callResult.data?.call_sid}).`
-                  : callResult.message}
-              </span>
             </div>
-          )}
+            {c.meta && (
+              <p className="text-xs font-semibold text-[#0D7055] border-t border-black/6 pt-2.5">
+                {c.meta}
+              </p>
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* Honest outbound call security policy (replaces public outbound call form) */}
+      <div className="rounded-2xl border border-black/8 bg-white p-6 flex items-start gap-3.5">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#064E3B]/10 text-[#064E3B]">
+          <ShieldCheck className="h-5 w-5" aria-hidden="true" />
         </div>
+        <div>
+          <h2 className="text-base font-extrabold text-[#111827]">{s.outboundPolicyTitle}</h2>
+          <p className="mt-1 text-sm text-[#4B5563] leading-relaxed">{s.outboundPolicyDesc}</p>
+        </div>
+      </div>
+
+      {/* Collapsible Developer Settings — non-sensitive technical info only */}
+      <div className="rounded-2xl border border-black/8 bg-white overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setDevOpen((o) => !o)}
+          aria-expanded={devOpen}
+          className="flex w-full items-center gap-2 px-6 py-4 text-left text-sm font-extrabold text-[#111827] hover:bg-[#F4F3EB]/50 transition"
+        >
+          {devOpen ? (
+            <ChevronDown className="h-4 w-4 text-[#064E3B]" aria-hidden="true" />
+          ) : (
+            <ChevronRight className="h-4 w-4 text-[#064E3B]" aria-hidden="true" />
+          )}
+          {s.devSettingsTitle}
+        </button>
+
+        {devOpen && (
+          <div className="border-t border-black/6 px-6 py-4 divide-y divide-black/6 text-xs">
+            {techRows.map((row) => (
+              <div key={row.label} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 py-2.5">
+                <span className="font-semibold text-[#4B5563]">{row.label}</span>
+                <code className="rounded bg-[#F4F3EB] px-2.5 py-1 font-mono text-[#064E3B]">
+                  {row.value}
+                </code>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   )
