@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Search, ExternalLink, Phone, FileText, Loader2 } from 'lucide-react'
+import { ExternalLink, Phone, Loader2 } from 'lucide-react'
 import { api } from '../lib/api'
 import { UI_TEXT } from '../lib/i18n'
 
@@ -56,62 +56,57 @@ export default function SchemeExplorer({ language, onOpenScheme }) {
     : schemes
 
   return (
-    <div className="space-y-5">
-      <div className="rounded-3xl border border-emerald-200 bg-white p-5 shadow-sm space-y-4">
-        <form onSubmit={handleSearch} className="flex flex-col gap-2 sm:flex-row">
-          <div className="relative flex-1">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-emerald-700" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value)
-                if (!e.target.value.trim()) setSearchScores(null)
-              }}
-              placeholder={t.searchPlaceholder}
-              className="w-full rounded-xl border border-emerald-200 bg-white pl-10 pr-4 py-2.5 text-sm focus:border-emerald-600 focus:outline-none"
-            />
-          </div>
+    <div className="space-y-6">
+      <h1 className="text-2xl sm:text-[32px] font-extrabold tracking-tight text-[#111827]">
+        {t.schemesTitle}
+      </h1>
+
+      {/* Search bar + golden Search button + Category dropdown */}
+      <form
+        onSubmit={handleSearch}
+        className="flex flex-col gap-2.5 sm:flex-row sm:items-center"
+      >
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => {
+            setQuery(e.target.value)
+            if (!e.target.value.trim()) setSearchScores(null)
+          }}
+          placeholder={t.searchPlaceholder}
+          className="flex-1 rounded-full border border-black/15 bg-white px-5 py-3 text-sm text-[#111827] placeholder:text-gray-400 focus:border-[#0D7055] focus:outline-none"
+        />
+        <div className="flex items-center gap-2.5">
           <button
             type="submit"
-            className="rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-800 transition"
+            className="shrink-0 rounded-full bg-[#FFC857] px-6 py-3 text-sm font-extrabold text-[#064E3B] hover:brightness-95 transition"
           >
-            RAG Search
+            {t.searchBtn}
           </button>
-        </form>
-
-        <div className="flex flex-wrap gap-1.5">
-          <button
-            type="button"
-            onClick={() => setActiveCategory('')}
-            className={`rounded-full px-3 py-1 text-xs font-semibold transition border ${
-              activeCategory === ''
-                ? 'bg-emerald-700 text-white border-emerald-700'
-                : 'bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100'
-            }`}
+          <select
+            value={activeCategory}
+            onChange={(e) => setActiveCategory(e.target.value)}
+            aria-label={t.allCategories}
+            className="flex-1 sm:flex-initial rounded-full border border-black/15 bg-white px-4 py-3 text-sm font-medium text-[#1F2937] focus:border-[#0D7055] focus:outline-none"
           >
-            {t.allCategories}
-          </button>
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setActiveCategory(cat)}
-              className={`rounded-full px-3 py-1 text-xs font-semibold transition border ${
-                activeCategory === cat
-                  ? 'bg-emerald-700 text-white border-emerald-700'
-                  : 'bg-white text-emerald-900 border-emerald-200 hover:bg-emerald-50'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+            <option value="">{t.allCategories}</option>
+            {categories.map((cat) => (
+              <option key={cat} value={cat}>
+                {cat}
+              </option>
+            ))}
+          </select>
         </div>
-      </div>
+      </form>
 
       {loading ? (
-        <div className="flex items-center justify-center py-12 text-emerald-800">
-          <Loader2 className="h-5 w-5 animate-spin mr-2" /> Loading verified schemes...
+        <div className="flex items-center justify-center py-14 text-[#064E3B] text-sm font-semibold">
+          <Loader2 className="h-5 w-5 animate-spin mr-2" />
+          {t.loadingSchemes}
+        </div>
+      ) : displayed.length === 0 ? (
+        <div className="rounded-2xl border border-black/8 bg-white p-10 text-center text-sm text-[#4B5563]">
+          {t.noSchemesFound}
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -120,49 +115,54 @@ export default function SchemeExplorer({ language, onOpenScheme }) {
             return (
               <article
                 key={s.id}
-                className="flex flex-col justify-between rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm hover:border-emerald-300 transition"
+                className="flex flex-col justify-between rounded-2xl border border-black/8 bg-white p-5 hover:border-[#0D7055]/40 transition"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 border border-emerald-200">
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="rounded-full bg-[#F4F3EB] px-3 py-1 text-[11px] font-bold text-[#064E3B]">
                       {s.category}
                     </span>
                     {hit && (
-                      <span className="rounded-md bg-emerald-700 px-2 py-0.5 text-[11px] font-bold text-white">
-                        Score {(hit.score * 100).toFixed(0)}%
+                      <span className="rounded-full bg-[#FFC857] px-2.5 py-0.5 text-[11px] font-extrabold text-[#064E3B]">
+                        {(hit.score * 100).toFixed(0)}%
                       </span>
                     )}
                   </div>
-                  <h3 className="text-base font-bold text-emerald-950">{s.name}</h3>
-                  <p className="mt-1.5 text-sm text-slate-600 line-clamp-3">{s.summary}</p>
+                  <h2 className="text-base font-extrabold text-[#111827] leading-snug">
+                    {s.name}
+                  </h2>
+                  <p className="mt-2 text-sm text-[#4B5563] line-clamp-3 leading-relaxed">
+                    {s.summary}
+                  </p>
                 </div>
 
-                <div className="mt-4 space-y-3 border-t border-emerald-100 pt-3">
+                <div className="mt-5 space-y-2.5">
                   {s.source?.helplines?.length > 0 && (
-                    <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-900">
-                      <Phone className="h-3.5 w-3.5 text-emerald-700" />
+                    <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111827]">
+                      <Phone className="h-3.5 w-3.5 text-[#0D7055]" aria-hidden="true" />
                       {t.helpline}: {s.source.helplines[0]}
                     </div>
                   )}
-                  <div className="flex items-center justify-between gap-2">
-                    <button
-                      type="button"
-                      onClick={() => onOpenScheme(s.id)}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-emerald-800 transition"
-                    >
-                      <FileText className="h-3.5 w-3.5" />
-                      {t.viewDetails}
-                    </button>
-                    <a
-                      href={s.source?.portal_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-800 hover:underline"
-                    >
-                      {s.source?.portal_url?.replace('https://', '')}
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onOpenScheme(s.id)}
+                    className="w-full rounded-full bg-[#064E3B] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#0D7055] transition"
+                  >
+                    {t.viewDetails}
+                  </button>
+                  {s.source?.portal_url && (
+                    <div className="text-center">
+                      <a
+                        href={s.source.portal_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#0D7055] hover:underline"
+                      >
+                        {s.source.portal_url.replace('https://', '')}
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    </div>
+                  )}
                 </div>
               </article>
             )
